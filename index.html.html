@@ -1,0 +1,4824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scammive — Think Twice. Spot the Signs.</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap');
+
+:root {
+    --cream: #f2f5f8;
+    --cream-dark: #b0d2e8;
+    --card: #ffffff;
+    --brown: #0a192f;
+    --brown-dark: #071323;
+    --green: #2b5f8a;
+    --green-dark: #0a192f;
+    --green-light: #b0d2e8;
+    --gold: #5a93c4;
+    --gold-light: #b0d2e8;
+    --orange: #5a93c4;
+    --red: #2b5f8a;
+    --red-light: #b0d2e8;
+    --text: #0a192f;
+    --muted: #52718a;
+    --border: #b0d2e8;
+    --white: #ffffff;
+    --shadow: 0 8px 25px rgba(10, 25, 47, .10);
+    --shadow-big: 0 15px 40px rgba(10, 25, 47, .14);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    background: #dce8f1;
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+}
+
+.app {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    margin: auto;
+    background: var(--cream);
+    position: relative;
+    overflow-x: hidden;
+    box-shadow: 0 0 50px rgba(0,0,0,.08);
+}
+
+/* =========================================
+   TOP BAR
+========================================= */
+
+.topbar {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 18px 8px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(251,247,237,.94);
+    backdrop-filter: blur(14px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.logo {
+    width: 39px;
+    height: 39px;
+    border-radius: 13px;
+    background: var(--brown);
+    color: var(--creamy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 5px 0 var(--brown-dark);
+}
+
+.brand-name {
+    font-family: Nunito, sans-serif;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: -.5px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.points-pill {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--gold-light);
+    color: #765726;
+    padding: 8px 11px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.notification {
+    width: 39px;
+    height: 39px;
+    border-radius: 13px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    position: relative;
+}
+
+.notification .dot {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 7px;
+    height: 7px;
+    background: var(--red);
+    border-radius: 50%;
+}
+
+/* =========================================
+   PAGE
+========================================= */
+
+.page {
+    display: none;
+    padding: 8px 18px 110px;
+    min-height: calc(100vh - 72px);
+    animation: none;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero {
+    padding: 23px 3px 15px;
+}
+
+.eyebrow {
+    color: var(--green-dark);
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+.hero h1 {
+    font-family: Nunito, sans-serif;
+    font-size: 31px;
+    line-height: 1.1;
+    color: var(--brown-dark);
+    letter-spacing: -.8px;
+}
+
+.hero p {
+    color: var(--muted);
+    margin-top: 9px;
+    line-height: 1.55;
+    font-size: 14px;
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 25px 2px 12px;
+}
+
+.section-title h2 {
+    font-family: Nunito, sans-serif;
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.section-title button {
+    background: none;
+    color: var(--green-dark);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* =========================================
+   HOME
+========================================= */
+
+.welcome-card {
+    background: var(--brown);
+    color: white;
+    border-radius: 27px;
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 0 var(--brown-dark);
+}
+
+.welcome-card::after {
+    content: "🔎";
+    position: absolute;
+    font-size: 90px;
+    right: -5px;
+    bottom: -18px;
+    opacity: .12;
+    transform: rotate(-15deg);
+}
+
+.welcome-card .small {
+    font-size: 12px;
+    opacity: .7;
+    margin-bottom: 6px;
+}
+
+.welcome-card h2 {
+    font-family: Nunito, sans-serif;
+    font-size: 25px;
+    line-height: 1.15;
+    max-width: 270px;
+}
+
+.welcome-card p {
+    margin-top: 8px;
+    font-size: 13px;
+    opacity: .78;
+    max-width: 285px;
+}
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+    margin-top: 15px;
+}
+
+.quick-card {
+    padding: 16px;
+    min-height: 118px;
+    transition: .2s;
+}
+
+.quick-card:active {
+    transform: scale(.97);
+}
+
+.quick-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.streak-icon {
+    background: #b0d2e8;
+}
+
+.rank-icon {
+    background: var(--gold-light);
+}
+
+.quick-card strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.quick-card span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.investigate-cta {
+    margin-top: 13px;
+    width: 100%;
+    min-height: 67px;
+    background: var(--green);
+    color: white;
+    border-radius: 20px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    box-shadow: 0 6px 0 var(--green-dark);
+    transition: .15s;
+}
+
+.investigate-cta:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 var(--green-dark);
+}
+
+.cta-icon {
+    width: 43px;
+    height: 43px;
+    background: rgba(255,255,255,.18);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.investigate-cta strong {
+    display: block;
+    font-family: Nunito, sans-serif;
+    font-size: 17px;
+}
+
+.investigate-cta span {
+    display: block;
+    font-size: 11px;
+    opacity: .82;
+    margin-top: 2px;
+}
+
+/* Immunity */
+
+.immunity-card {
+    padding: 18px;
+    margin-top: 12px;
+}
+
+.immunity-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.immunity-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.immunity-title-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--green-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.immunity-title strong {
+    display: block;
+    font-size: 14px;
+}
+
+.immunity-title span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.immunity-score {
+    font-family: Nunito, sans-serif;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.progress {
+    height: 9px;
+    border-radius: 20px;
+    background: var(--cream-dark);
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: inherit;
+}
+
+/* =========================================
+   TRENDING
+========================================= */
+
+.categories {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 3px 1px 12px;
+    scrollbar-width: none;
+}
+
+.categories::-webkit-scrollbar {
+    display: none;
+}
+
+.category {
+    flex-shrink: 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.category.active {
+    background: var(--brown);
+    color: white;
+    border-color: var(--brown);
+}
+
+.scam-card {
+    overflow: hidden;
+    margin-bottom: 14px;
+    transition: .2s;
+}
+
+.scam-card:active {
+    transform: scale(.985);
+}
+
+.scam-image {
+    height: 170px;
+    background: linear-gradient(135deg, #b0d2e8, #5a93c4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    position: relative;
+}
+
+.risk {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--red-light);
+    color: #0a192f;
+    border-radius: 15px;
+    padding: 6px 9px;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.scam-content {
+    padding: 17px;
+}
+
+.scam-content h3 {
+    font-family: Nunito, sans-serif;
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.scam-content .quote {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.warning-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.warning {
+    background: #e5eef5;
+    color: #2b5f8a;
+    padding: 6px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.explore {
+    width: 100%;
+    background: var(--cream-dark);
+    color: var(--brown);
+    padding: 12px;
+    border-radius: 13px;
+    margin-top: 14px;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+/* =========================================
+   INVESTIGATE (ChatGPT-style Chat Input)
+========================================= */
+
+.investigate-hero {
+    text-align: center;
+    padding-top: 35px;
+}
+
+.detective-illustration {
+    width: 90px;
+    height: 90px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    box-shadow: 0 6px 0 #8db5d0;
+}
+
+.investigate-hero h1 {
+    font-family: Nunito, sans-serif;
+    font-size: 30px;
+    line-height: 1.1;
+}
+
+.investigate-hero p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 6px auto 16px;
+    max-width: 330px;
+}
+
+/* Chat Input Container */
+.chat-input-box {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 10px 12px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color .2s;
+}
+
+.chat-input-box:focus-within {
+    border-color: var(--green);
+}
+
+.chat-input-box.has-attachment {
+    padding-top: 9px;
+}
+
+.chat-input-box .chat-textarea {
+    flex: 1 1 auto;
+    min-height: 54px;
+    padding: 4px 2px;
+}
+
+/* Media Preview Tray */
+.media-preview-container {
+    display: none;
+    width: 100%;
+    padding: 2px 0 0;
+}
+
+.media-preview-container.active {
+    display: block;
+}
+
+.media-preview-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 72px;
+    padding: 8px 34px 8px 8px;
+    background: #eaf2f7;
+    border: 1px solid rgba(90,147,196,.28);
+    border-radius: 14px;
+}
+
+.preview-thumb {
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: #d5e3ec;
+    display: block;
+}
+
+.preview-video {
+    display: none;
+}
+
+.media-preview-details {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.media-preview-details strong {
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.remove-media-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    background: #0a192f;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.preview-info {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    max-width: 230px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Textarea styling */
+.chat-textarea {
+    width: 100%;
+    min-height: 48px;
+    max-height: 140px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.4;
+    resize: none;
+}
+
+.chat-textarea::placeholder {
+    color: #b0a69e;
+}
+
+/* Toolbar controls at bottom of chatbox */
+.chat-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(176,210,232,0.4);
+    padding-top: 6px;
+}
+
+.toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--cream-dark);
+    color: var(--brown);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: background .15s;
+}
+
+.icon-btn:hover {
+    background: #8db5d0;
+}
+
+.send-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--green);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.evidence-note {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.4;
+    margin: 10px 3px 0;
+}
+
+.token-chip {
+    display: inline-block;
+    background: var(--gold-light);
+    color: var(--brown);
+    border-radius: 9px;
+    padding: 4px 7px;
+    font-weight: 900;
+    margin: 2px;
+}
+
+.analysis-label {
+    color: var(--green-dark);
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+}
+
+
+/* =========================================
+   INVESTIGATION SESSION
+========================================= */
+
+.investigation-screen {
+    display: none;
+}
+
+.question-card {
+    margin-top: 20px;
+    padding: 19px;
+}
+
+.question-meta {
+    display: flex;
+    justify-content: space-between;
+    color: var(--green-dark);
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.question-progress {
+    height: 7px;
+    background: var(--cream-dark);
+    border-radius: 20px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+.question-progress div {
+    height: 100%;
+    background: var(--green);
+    border-radius: inherit;
+    transition: width .3s;
+}
+
+.question-card h2 {
+    font-family: Nunito, sans-serif;
+    font-size: 21px;
+    line-height: 1.3;
+    margin: 22px 0 15px;
+}
+
+.answer {
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 9px;
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.answer-letter {
+    width: 29px;
+    height: 29px;
+    border-radius: 10px;
+    background: var(--cream-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    flex-shrink: 0;
+}
+
+ .answer.selected {
+     border-color: #2b5f8a;
+     background: #e7f1f7;
+ }
+
+ /* Clear quiz feedback: GREEN = correct, RED = wrong */
+ .answer.correct {
+     border: 2px solid #22a06b;
+     background: #e8f8ef;
+     color: #146c43;
+     box-shadow: 0 3px 0 rgba(34,160,107,.18);
+ }
+
+ .answer.correct .answer-letter {
+     background: #22a06b;
+     color: #ffffff;
+ }
+
+ .answer.wrong {
+     border: 2px solid #dc3545;
+     background: #fff0f1;
+     color: #a51d2d;
+     box-shadow: 0 3px 0 rgba(220,53,69,.16);
+ }
+
+ .answer.wrong .answer-letter {
+     background: #dc3545;
+     color: #ffffff;
+ }
+
+ .answer.correct::after {
+     content: "✓ Correct";
+     margin-left: auto;
+     flex-shrink: 0;
+     font-size: 11px;
+     font-weight: 900;
+     color: #17834f;
+ }
+
+ .answer.wrong::after {
+     content: "✕ Wrong";
+     margin-left: auto;
+     flex-shrink: 0;
+     font-size: 11px;
+     font-weight: 900;
+     color: #c5283a;
+ }
+
+ .answer:disabled {
+     cursor: default;
+     opacity: 1;
+ }
+
+ .answer.wrong:hover,
+ .answer.correct:hover {
+     transform: none;
+ }
+
+.explanation {
+    display: none;
+    margin-top: 13px;
+    padding: 14px;
+    background: var(--green-light);
+    border-radius: 15px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.next-button {
+    width: 100%;
+    padding: 15px;
+    background: var(--green);
+    color: white;
+    border-radius: 16px;
+    margin-top: 13px;
+    font-weight: 900;
+    box-shadow: 0 5px 0 var(--green-dark);
+}
+
+.next-button:active {
+    transform: translateY(2px);
+    box-shadow: 0 3px 0 var(--green-dark);
+}
+
+/* =========================================
+   CHALLENGES
+========================================= */
+
+.challenge-header {
+    text-align: center;
+    padding: 22px 0 8px;
+}
+
+.challenge-header h1 {
+    font-family: Nunito, sans-serif;
+    font-size: 28px;
+}
+
+.challenge-header p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.roadmap {
+    position: relative;
+    padding: 20px 0 30px;
+}
+
+.road-line {
+    position: absolute;
+    width: 5px;
+    background: var(--border);
+    top: 43px;
+    bottom: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 10px;
+}
+
+.level {
+    position: relative;
+    min-height: 130px;
+    display: flex;
+    align-items: center;
+}
+
+.level:nth-child(even) {
+    justify-content: flex-start;
+}
+
+.level:nth-child(odd) {
+    justify-content: flex-end;
+}
+
+.level-node {
+    width: 77px;
+    height: 77px;
+    border-radius: 50%;
+    background: var(--cream-dark);
+    border: 5px solid var(--cream);
+    box-shadow: 0 5px 0 #8db5d0, var(--shadow);
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 29px;
+}
+
+.level.done .level-node {
+    background: var(--green);
+    box-shadow: 0 5px 0 var(--green-dark);
+}
+
+.level.current .level-node {
+    background: var(--gold);
+    box-shadow: 0 5px 0 #2b5f8a;
+    animation: pulse 1.8s infinite;
+}
+
+.level.locked .level-node {
+    filter: grayscale(.5);
+    opacity: .65;
+}
+
+@keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+}
+
+.level-info {
+    position: absolute;
+    width: 43%;
+}
+
+.level:nth-child(even) .level-info {
+    left: 0;
+    text-align: right;
+    padding-right: 15px;
+}
+
+.level:nth-child(odd) .level-info {
+    right: 0;
+    text-align: left;
+    padding-left: 15px;
+}
+
+.level-info strong {
+    display: block;
+    font-family: Nunito, sans-serif;
+    font-size: 14px;
+}
+
+.level-info span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.lock {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* =========================================
+   PROFILE
+========================================= */
+
+.profile-header {
+    text-align: center;
+    padding: 25px 0 20px;
+}
+
+.avatar {
+    width: 91px;
+    height: 91px;
+    margin: auto;
+    border-radius: 30px;
+    background: var(--brown);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    box-shadow: 0 7px 0 var(--brown-dark);
+}
+
+.profile-header h1 {
+    font-family: Nunito, sans-serif;
+    margin-top: 17px;
+    font-size: 23px;
+}
+
+.profile-header p {
+    color: var(--green-dark);
+    font-weight: 800;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.stat {
+    padding: 16px;
+}
+
+.stat-icon {
+    font-size: 19px;
+}
+
+.stat strong {
+    display: block;
+    font-family: Nunito, sans-serif;
+    font-size: 20px;
+    margin-top: 7px;
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.skills {
+    padding: 17px;
+}
+
+.skill {
+    margin-top: 15px;
+}
+
+.skill:first-child {
+    margin-top: 0;
+}
+
+.skill-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.skill-row span {
+    color: var(--muted);
+}
+
+.skill .progress {
+    margin-top: 0;
+    height: 7px;
+}
+
+.badges {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.badge {
+    text-align: center;
+    padding: 12px 4px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.badge-icon {
+    font-size: 25px;
+}
+
+.badge span {
+    display: block;
+    font-size: 8px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.badge.locked {
+    opacity: .35;
+    filter: grayscale(1);
+}
+
+/* =========================================
+   STREAK
+========================================= */
+
+.streak-big {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.streak-fire {
+    font-size: 62px;
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+.streak-big h1 {
+    font-family: Nunito, sans-serif;
+    font-size: 39px;
+}
+
+.streak-big p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.week-card {
+    padding: 18px 10px;
+}
+
+.week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.day {
+    text-align: center;
+}
+
+.day-name {
+    font-size: 9px;
+    color: var(--muted);
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.day-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    margin: auto;
+    background: var(--cream-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.day.done .day-circle {
+    background: var(--green);
+    color: white;
+}
+
+.day.today .day-circle {
+    background: var(--gold);
+    color: white;
+    box-shadow: 0 4px 0 #2b5f8a;
+}
+
+.reward-card {
+    margin-top: 13px;
+    padding: 20px;
+    text-align: center;
+    background: var(--gold-light);
+    border-color: #b0d2e8;
+}
+
+.reward-card .gift {
+    font-size: 42px;
+}
+
+.reward-card h3 {
+    font-family: Nunito, sans-serif;
+    margin-top: 7px;
+}
+
+.reward-card p {
+    font-size: 11px;
+    color: #2b5f8a;
+    margin-top: 3px;
+}
+
+.claim {
+    background: var(--gold);
+    color: white;
+    padding: 11px 22px;
+    border-radius: 13px;
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+/* =========================================
+   RANK
+========================================= */
+
+.rank-hero {
+    text-align: center;
+    padding: 22px 0;
+}
+
+.rank-trophy {
+    font-size: 55px;
+}
+
+.rank-number {
+    font-family: Nunito, sans-serif;
+    font-size: 43px;
+    font-weight: 900;
+}
+
+.rank-hero p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.rank-tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--cream-dark);
+    border-radius: 14px;
+    padding: 4px;
+    margin-bottom: 14px;
+}
+
+.rank-tab {
+    flex: 1;
+    padding: 9px;
+    background: transparent;
+    border-radius: 11px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.rank-tab.active {
+    background: var(--card);
+    color: var(--brown);
+    box-shadow: var(--shadow);
+}
+
+.leaderboard {
+    overflow: hidden;
+}
+
+.leader {
+    display: flex;
+    align-items: center;
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    gap: 10px;
+}
+
+.leader:last-child {
+    border-bottom: none;
+}
+
+.leader.you {
+    background: var(--green-light);
+}
+
+.medal {
+    width: 29px;
+    font-size: 17px;
+    text-align: center;
+}
+
+.leader-avatar {
+    width: 37px;
+    height: 37px;
+    border-radius: 12px;
+    background: var(--cream-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.leader-info {
+    flex: 1;
+}
+
+.leader-info strong {
+    display: block;
+    font-size: 12px;
+}
+
+.leader-info span {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.leader-points {
+    font-size: 12px;
+    font-weight: 900;
+    color: #2b5f8a;
+}
+
+/* =========================================
+   BOTTOM NAV
+========================================= */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    height: 82px;
+    background: rgba(242,245,248,.96);
+    backdrop-filter: blur(18px);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    z-index: 100;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.nav-item {
+    background: none;
+    color: #6d8ca3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 9px;
+    font-weight: 800;
+    transition: .15s;
+}
+
+.nav-icon {
+    width: 37px;
+    height: 30px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.nav-item.active {
+    color: var(--green-dark);
+}
+
+.nav-item.active .nav-icon {
+    background: var(--green-light);
+}
+
+/* =========================================
+   MODAL
+========================================= */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(55,40,32,.48);
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal {
+    width: 100%;
+    max-width: 430px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--cream);
+    border-radius: 28px 28px 0 0;
+    padding: 18px 18px 35px;
+    animation: slideUp .3s ease;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+.modal-handle {
+    width: 42px;
+    height: 5px;
+    border-radius: 10px;
+    background: #d8cfc3;
+    margin: 0 auto 18px;
+}
+
+.close-modal {
+    float: right;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--cream-dark);
+    color: var(--brown);
+}
+
+.modal h2 {
+    font-family: Nunito, sans-serif;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.modal p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+}
+
+.modal-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 17px;
+    margin-top: 10px;
+}
+
+.modal-section strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+/* =========================================
+   TOAST
+========================================= */
+
+.toast {
+    position: fixed;
+    z-index: 300;
+    bottom: 94px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    width: calc(100% - 36px);
+    max-width: 390px;
+    background: var(--brown);
+    color: white;
+    padding: 14px 17px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: .3s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* =========================================
+   DESKTOP FRAME
+========================================= */
+
+@media (min-width: 600px) {
+    body {
+        padding: 30px 0;
+    }
+
+    .app {
+        min-height: 850px;
+        border-radius: 32px;
+        overflow: hidden;
+    }
+
+    .bottom-nav {
+        bottom: 30px;
+        border-radius: 0 0 32px 32px;
+    }
+}
+
+/* Blue palette icon system */
+.icon-svg {
+    width: 1.15em;
+    height: 1.15em;
+    display: inline-block;
+    vertical-align: -0.16em;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.nav-icon .icon-svg { width: 21px; height: 21px; }
+.notification .icon-svg { width: 18px; height: 18px; }
+.logo .icon-svg { width: 50px; height: 30px; }
+
+
+/* =========================================
+   V2 VISUAL REFRESH
+========================================= */
+.topbar {
+    height: 76px;
+    padding: 14px 18px 10px;
+    background: linear-gradient(135deg, #0a192f 0%, #2b5f8a 100%);
+    color: #f2f5f8;
+    box-shadow: 0 8px 22px rgba(10,25,47,.22);
+}
+.topbar .brand-name { color: #f2f5f8; }
+.topbar .logo {
+    background: #5a93c4;
+    color: #f2f5f8;
+    box-shadow: 0 4px 0 #0a192f;
+}
+.topbar .points-pill {
+    background: #5a93c4;
+    color: #f2f5f8;
+    border: 1px solid rgba(242,245,248,.25);
+}
+.topbar .notification {
+    background: rgba(242,245,248,.14);
+    color: #f2f5f8;
+    border-color: rgba(242,245,248,.24);
+}
+.topbar .notification .dot { background: #b0d2e8; }
+
+/* More energetic home opening */
+#home .hero {
+    padding: 24px 3px 18px;
+}
+#home .hero h1 {
+    font-size: 34px;
+    background: linear-gradient(135deg, #0a192f 12%, #2b5f8a 58%, #5a93c4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+#home .hero p { max-width: 330px; }
+.welcome-card {
+    margin: 2px 0 15px;
+    background: linear-gradient(135deg, #0a192f 0%, #2b5f8a 62%, #5a93c4 100%);
+    border: 1px solid rgba(176,210,232,.32);
+    box-shadow: 0 10px 0 #071323, 0 18px 35px rgba(10,25,47,.18);
+}
+.welcome-card::before {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    right: -64px;
+    top: -78px;
+    border: 1px solid rgba(176,210,232,.26);
+    border-radius: 50%;
+    box-shadow: 0 0 0 18px rgba(176,210,232,.06), 0 0 0 38px rgba(176,210,232,.04);
+}
+.welcome-card::after { color: #b0d2e8; opacity: .20; }
+.welcome-card .small { color: #b0d2e8; opacity: 1; }
+.welcome-card h2 { color: #f2f5f8; }
+.welcome-card p { color: #b0d2e8; opacity: 1; }
+.welcome-progress {
+    position: relative;
+    z-index: 1;
+    margin-top: 17px;
+}
+.welcome-progress-row {
+    display: flex;
+    justify-content: space-between;
+    color: #f2f5f8;
+    font-size: 10px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+.welcome-progress-bar {
+    height: 8px;
+    border-radius: 10px;
+    background: rgba(242,245,248,.20);
+    overflow: hidden;
+}
+.welcome-progress-bar span {
+    display: block;
+    width: 68%;
+    height: 100%;
+    border-radius: inherit;
+    background: #b0d2e8;
+}
+.home-mini-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 13px;
+}
+.home-mini-stat {
+    padding: 11px 9px;
+    background: rgba(242,245,248,.12);
+    border: 1px solid rgba(176,210,232,.28);
+    border-radius: 14px;
+}
+.home-mini-stat strong { display:block; color:#f2f5f8; font-size:15px; }
+.home-mini-stat span { display:block; color:#b0d2e8; font-size:9px; margin-top:2px; }
+.investigate-cta {
+    background: linear-gradient(135deg, #2b5f8a, #5a93c4);
+    box-shadow: 0 6px 0 #0a192f, 0 12px 24px rgba(43,95,138,.18);
+}
+.investigate-cta:active { box-shadow: 0 3px 0 #0a192f; }
+
+/* Game-like challenge roadmap */
+#challenges .challenge-header {
+    padding-bottom: 13px;
+}
+#challenges .challenge-header h1 {
+    color: #0a192f;
+}
+.roadmap {
+    margin: 4px -2px 0;
+    padding: 22px 0 32px;
+    border-radius: 28px;
+    background: linear-gradient(180deg, #e7f1f7 0%, #f2f5f8 48%, #dceaf3 100%);
+    border: 1px solid #b0d2e8;
+    overflow: hidden;
+}
+.road-line {
+    width: 12px;
+    background: #b0d2e8;
+    border: 3px solid #f2f5f8;
+    box-shadow: 0 0 0 2px #8db5d0;
+    top: 54px;
+    bottom: 58px;
+}
+.level {
+    min-height: 148px;
+    cursor: pointer;
+    transition: transform .18s ease;
+}
+.level:active { transform: scale(.97); }
+.level::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 22%;
+    height: 5px;
+    border-radius: 10px;
+    background: #8db5d0;
+}
+.level:nth-child(even)::before { right: 50%; }
+.level:nth-child(odd)::before { left: 50%; }
+.level-info {
+    z-index: 3;
+    width: 42%;
+    padding: 12px 13px;
+    border-radius: 16px;
+    background: rgba(242,245,248,.88);
+    border: 1px solid #b0d2e8;
+    box-shadow: 0 6px 14px rgba(10,25,47,.08);
+}
+.level-info strong { color: #0a192f; }
+.level-info span { color: #52718a; }
+.level-node {
+    width: 84px;
+    height: 84px;
+    border: 6px solid #f2f5f8;
+    background: #5a93c4;
+    color: #f2f5f8;
+    box-shadow: 0 7px 0 #2b5f8a, 0 10px 18px rgba(10,25,47,.15);
+    font-size: 31px;
+    z-index: 4;
+}
+.level.done .level-node {
+    background: #2b5f8a;
+    box-shadow: 0 7px 0 #0a192f, 0 10px 18px rgba(10,25,47,.15);
+}
+.level.current .level-node {
+    background: #5a93c4;
+    border-color: #f2f5f8;
+    box-shadow: 0 7px 0 #2b5f8a, 0 0 0 8px rgba(90,147,196,.22), 0 12px 22px rgba(10,25,47,.2);
+}
+.level.current .level-info {
+    background: #0a192f;
+    border-color: #5a93c4;
+}
+.level.current .level-info strong { color: #f2f5f8; }
+.level.current .level-info span { color: #b0d2e8; }
+.level.locked .level-node {
+    background: #b0d2e8;
+    color: #2b5f8a;
+    filter: none;
+    opacity: 1;
+    box-shadow: 0 7px 0 #8db5d0;
+}
+.level.locked .level-info { opacity: .72; }
+.level:nth-child(even) .level-info { left: 2%; }
+.level:nth-child(odd) .level-info { right: 2%; }
+
+.bottom-nav {
+    height: 84px;
+    background: linear-gradient(180deg, #0a192f 0%, #102b4a 100%);
+    border-top: 1px solid rgba(176,210,232,.32);
+    box-shadow: 0 -10px 28px rgba(10,25,47,.22);
+}
+.nav-item {
+    color: #8db5d0;
+    text-shadow: none;
+}
+.nav-item.active { color: #f2f5f8; }
+.nav-icon { transition: .18s ease; }
+.nav-item.active .nav-icon {
+    background: #5a93c4;
+    color: #f2f5f8;
+    box-shadow: 0 4px 0 #2b5f8a;
+    transform: translateY(-2px);
+}
+.nav-item:active .nav-icon { transform: scale(.92); }
+
+
+/* =========================================
+   FINAL POLISH: LIGHT NAVIGATION + CENTERED PAGES
+========================================= */
+html { scroll-behavior: auto; }
+.page { animation: none !important; }
+.topbar {
+    background: linear-gradient(135deg, #b0d2e8 0%, #5a93c4 100%);
+    color: #0a192f;
+    box-shadow: 0 7px 20px rgba(43,95,138,.18);
+}
+.topbar .brand-name { color: #0a192f; }
+.topbar .logo {
+    background: #2b5f8a;
+    color: #f2f5f8;
+    box-shadow: 0 4px 0 #0a192f;
+}
+.topbar .points-pill {
+    background: #f2f5f8;
+    color: #0a192f;
+    border-color: rgba(10,25,47,.12);
+}
+.topbar .notification {
+    background: rgba(242,245,248,.72);
+    color: #0a192f;
+    border-color: rgba(10,25,47,.13);
+}
+.topbar .notification .dot { background: #2b5f8a; }
+
+/* Boxed home hero with a vivid, softer blue composition. */
+#home .hero {
+    margin: 8px 0 17px;
+    padding: 23px 21px 22px;
+    border-radius: 26px;
+    background: linear-gradient(135deg, #f2f5f8 0%, #b0d2e8 52%, #5a93c4 100%);
+    border: 1px solid rgba(43,95,138,.22);
+    box-shadow: 0 9px 0 #8db5d0, 0 18px 30px rgba(43,95,138,.16);
+    position: relative;
+    overflow: hidden;
+}
+#home .hero::after {
+    content: "";
+    position: absolute;
+    width: 145px;
+    height: 145px;
+    right: -48px;
+    top: -56px;
+    border: 18px solid rgba(242,245,248,.30);
+    border-radius: 50%;
+}
+#home .hero > * { position: relative; z-index: 1; }
+#home .hero .eyebrow { color: #2b5f8a; }
+#home .hero h1 {
+    color: #0a192f;
+    background: none;
+    -webkit-text-fill-color: #0a192f;
+    font-size: 33px;
+    max-width: 255px;
+}
+#home .hero p { color: #2b5f8a; max-width: 290px; }
+
+/* Roadmap labels sit directly under the circles like a level map. */
+#challenges .roadmap { padding-top: 18px; }
+#challenges .level {
+    min-height: 168px;
+    justify-content: center !important;
+    align-items: flex-start;
+}
+#challenges .level::before {
+    width: 19%;
+    height: 4px;
+    top: 54px;
+    background: #8db5d0;
+}
+#challenges .level-info {
+    top: 107px;
+    left: 50% !important;
+    right: auto !important;
+    width: 76%;
+    padding: 8px 8px 9px;
+    text-align: center !important;
+    transform: translateX(-50%);
+    border-radius: 13px;
+    background: rgba(242,245,248,.94);
+}
+#challenges .level-info strong {
+    font-family: "DM Sans", sans-serif;
+    color: #0a192f;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .1px;
+}
+#challenges .level-info span {
+    color: #2b5f8a;
+    font-size: 10px;
+    font-weight: 700;
+    margin-top: 3px;
+}
+#challenges .level.current .level-info {
+    background: #2b5f8a;
+    border-color: #5a93c4;
+}
+#challenges .level.current .level-info strong { color: #f2f5f8; }
+#challenges .level.current .level-info span { color: #b0d2e8; }
+
+/* Requested icon accents. */
+.streak-fire {
+    color: #d94343;
+    filter: hue-rotate(330deg) saturate(1.9);
+    text-shadow: 0 4px 0 rgba(137,28,28,.18);
+}
+.rank-trophy {
+    color: #f2c94c;
+    filter: sepia(1) saturate(3) hue-rotate(350deg) brightness(1.08);
+    text-shadow: 0 4px 0 rgba(170,112,15,.22);
+}
+
+.bottom-nav {
+    background: linear-gradient(180deg, #f2f5f8 0%, #b0d2e8 100%);
+    border-top: 1px solid rgba(43,95,138,.22);
+    box-shadow: 0 -8px 22px rgba(43,95,138,.16);
+}
+.nav-item { color: #2b5f8a; }
+.nav-item.active { color: #0a192f; }
+.nav-item.active .nav-icon {
+    background: #5a93c4;
+    color: #f2f5f8;
+    box-shadow: 0 4px 0 #2b5f8a;
+}
+
+
+/* =========================================
+   ENHANCED CENTERED INTERACTIONS
+========================================= */
+/* Home quick actions: centered content with distinct filled icons. */
+.quick-card {
+    text-align: center;
+    padding: 17px 12px;
+}
+.quick-icon {
+    margin: 0 auto 10px;
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+}
+.quick-icon .icon-svg { width: 25px; height: 25px; }
+.streak-icon {
+    background: #f7c59f;
+    color: #d95f1f;
+}
+.streak-icon .icon-svg {
+    fill: #f2994a;
+    stroke: #c94f16;
+}
+.rank-icon {
+    background: #f7e3a0;
+    color: #b27b05;
+}
+.rank-icon .icon-svg {
+    fill: #f2c94c;
+    stroke: #a66f00;
+}
+
+/* Explore, investigation, and challenge flows open as centered dialogs. */
+.modal-overlay {
+    align-items: center;
+    padding: 20px;
+    background: rgba(10,25,47,.42);
+}
+.modal {
+    width: min(100%, 410px);
+    max-height: 86vh;
+    border-radius: 26px;
+    padding: 20px 18px 28px;
+    box-shadow: 0 24px 70px rgba(10,25,47,.26);
+    animation: none;
+}
+.modal-handle { display: none; }
+
+/* Duolingo-like winding level path: alternating nodes, connecting trail, labels underneath. */
+#challenges .roadmap {
+    position: relative;
+    padding: 26px 0 34px;
+    background:
+        radial-gradient(circle at 18% 16%, rgba(90,147,196,.14) 0 4px, transparent 5px),
+        radial-gradient(circle at 82% 67%, rgba(43,95,138,.12) 0 4px, transparent 5px),
+        linear-gradient(180deg, #e9f3f8 0%, #f2f5f8 100%);
+}
+#challenges .road-line {
+    width: 8px;
+    top: 67px;
+    bottom: 75px;
+    border: 0;
+    background: repeating-linear-gradient(to bottom, #8db5d0 0 16px, transparent 16px 27px);
+    box-shadow: none;
+}
+#challenges .level {
+    min-height: 164px;
+    transform: translateX(0);
+}
+#challenges .level:nth-child(even) { transform: translateX(-38px); }
+#challenges .level:nth-child(odd) { transform: translateX(38px); }
+#challenges .level::before {
+    width: 30px;
+    top: 59px;
+    background: #8db5d0;
+}
+#challenges .level-info {
+    top: 111px;
+    width: 170px;
+    padding: 8px 9px;
+    background: rgba(242,245,248,.96);
+    box-shadow: 0 5px 12px rgba(10,25,47,.08);
+}
+#challenges .level-node {
+    width: 82px;
+    height: 82px;
+    background: #5a93c4;
+    border: 6px solid #f2f5f8;
+    box-shadow: 0 7px 0 #2b5f8a, 0 0 0 5px rgba(90,147,196,.15);
+}
+#challenges .level.done .level-node {
+    background: #2b5f8a;
+    box-shadow: 0 7px 0 #0a192f, 0 0 0 5px rgba(43,95,138,.15);
+}
+#challenges .level.current .level-node {
+    background: #5a93c4;
+    box-shadow: 0 7px 0 #2b5f8a, 0 0 0 8px rgba(90,147,196,.24);
+}
+#challenges .level.locked .level-node {
+    background: #b0d2e8;
+    box-shadow: 0 7px 0 #8db5d0;
+}
+
+/* Profile page: icons and words centered inside every stat and badge box. */
+#profile .stats-grid .stat,
+#profile .badges .badge,
+#profile .skills .skill {
+    text-align: center;
+}
+#profile .stat-icon {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: #e5f0f6;
+    font-size: 24px;
+}
+#profile .stat strong,
+#profile .stat span,
+#profile .badge span { text-align: center; }
+#profile .badge-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: #e5f0f6;
+}
+#profile .skill-row { text-align: left; }
+
+
+/* =========================================
+   AUTHENTICATION + ACCOUNT SETTINGS
+========================================= */
+.auth-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(145deg, rgba(10,25,47,.88), rgba(43,95,138,.82));
+}
+.auth-screen.show { display: flex; }
+.auth-card {
+    width: min(100%, 410px);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px 20px 25px;
+    border-radius: 28px;
+    background: #f2f5f8;
+    box-shadow: 0 25px 70px rgba(7,19,35,.35);
+}
+.auth-brand { text-align: center; margin-bottom: 20px; }
+.auth-brand-mark {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background: #2b5f8a;
+    color: #f2f5f8;
+    font-size: 27px;
+    box-shadow: 0 6px 0 #0a192f;
+}
+.auth-brand h1 { font-family: Nunito, sans-serif; color: #0a192f; font-size: 27px; }
+.auth-brand p { color: #52718a; font-size: 12px; margin-top: 4px; }
+.auth-tabs { display: flex; gap: 5px; padding: 4px; margin-bottom: 17px; border-radius: 14px; background: #b0d2e8; }
+.auth-tab { flex: 1; padding: 10px 8px; border-radius: 10px; background: transparent; color: #2b5f8a; font-size: 12px; font-weight: 800; }
+.auth-tab.active { background: #f2f5f8; color: #0a192f; box-shadow: 0 3px 10px rgba(10,25,47,.10); }
+.auth-form { display: none; }
+.auth-form.active { display: block; }
+.form-field { margin-top: 13px; }
+.form-field label { display: block; margin-bottom: 6px; color: #0a192f; font-size: 11px; font-weight: 800; }
+.form-field input, .form-field textarea, .form-field select {
+    width: 100%;
+    border: 1px solid #b0d2e8;
+    border-radius: 13px;
+    padding: 12px 13px;
+    outline: none;
+    background: #fff;
+    color: #0a192f;
+    font-size: 13px;
+}
+.form-field textarea { min-height: 86px; resize: vertical; }
+.form-field input:focus, .form-field textarea:focus { border-color: #2b5f8a; box-shadow: 0 0 0 3px rgba(90,147,196,.18); }
+.auth-primary, .settings-save {
+    width: 100%;
+    margin-top: 17px;
+    padding: 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2b5f8a, #5a93c4);
+    color: #f2f5f8;
+    font-size: 13px;
+    font-weight: 900;
+    box-shadow: 0 5px 0 #0a192f;
+}
+.auth-secondary { width: 100%; margin-top: 12px; padding: 10px; background: transparent; color: #2b5f8a; font-size: 12px; font-weight: 800; }
+.profile-account-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 0 0 18px; }
+.account-action { padding: 12px 8px; border-radius: 14px; background: #e5f0f6; color: #0a192f; font-size: 11px; font-weight: 800; }
+.account-action.primary { background: #2b5f8a; color: #f2f5f8; }
+.settings-card { padding: 18px; margin-top: 5px; }
+.settings-title { display:flex; align-items:center; justify-content:space-between; margin-bottom: 3px; }
+.settings-title h2 { font-family: Nunito, sans-serif; color: #0a192f; font-size: 21px; }
+.settings-back { background: transparent; color: #2b5f8a; font-size: 12px; font-weight: 800; }
+.settings-avatar-row { display:flex; align-items:center; gap:12px; padding: 14px 0 4px; }
+.settings-avatar { width:58px; height:58px; display:flex; align-items:center; justify-content:center; border-radius:18px; background:#b0d2e8; font-size:28px; }
+.settings-avatar-row strong { display:block; color:#0a192f; font-size:14px; }
+.settings-avatar-row span { display:block; color:#52718a; font-size:11px; margin-top:3px; }
+.auth-note { margin-top: 13px; color: #52718a; font-size: 10px; line-height: 1.5; text-align:center; }
+.scam-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- =====================================
+     TOP BAR
+===================================== -->
+
+<header class="topbar">
+
+    <div class="brand">
+<div class="logo" aria-label="Scammive logo">
+    <img class="icon-svg" src="index.png" alt="Scammive logo">
+</div>        <div class="brand-name">VeriSense</div>
+    </div>
+
+    <div class="top-actions">
+        <div class="points-pill">
+            ⭐ <span id="points">2,380</span>
+        </div>
+
+        <button class="notification" onclick="showNotifications()" aria-label="Notifications">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+            <span class="dot"></span>
+        </button>
+    </div>
+
+</header>
+
+
+<!-- =====================================
+     HOME
+===================================== -->
+
+<section id="home" class="page active">
+
+    <div class="hero">
+        <div class="eyebrow">Investigation Ready</div>
+
+        <h1>
+            Verify the Facts.<br>
+            Sense the Truths.
+        </h1>
+
+        <p>
+           Don't just guess—learn to analyze <br>
+           suspicious content step by step..
+        </p>
+    </div>
+    <button class="investigate-cta"
+            onclick="openPage('investigate')">
+
+        <div class="cta-icon"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg></div>
+
+        <div>
+            <strong>Lets start Investigate!</strong>
+            <span>Upload suspicious content and become the detective.</span>
+        </div>
+
+    </button>
+
+    <div class="quick-grid">
+
+        <button class="card quick-card"
+                onclick="openPage('streak')">
+
+            <div class="quick-icon streak-icon"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4 0 7-2.7 7-6.7 0-3.3-2.2-5.2-4.3-7.8-.3 2.2-1.4 3.4-2.5 4.2.2-3.6-1.4-6.4-3.3-8.7C8.7 6.5 5 9.4 5 14.3 5 18.3 8 21 12 21Z"/></svg></div>
+
+            <strong>7 Day Streak</strong>
+
+            <span>Keep it going!</span>
+
+        </button>
+
+
+        <button class="card quick-card"
+                onclick="openPage('rank')">
+
+            <div class="quick-icon rank-icon"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 12v5M8 21h8M9 17h6"/></svg></div>
+
+            <strong>Rank #12</strong>
+
+            <span>View leaderboard</span>
+
+        </button>
+
+    </div>
+
+
+ 
+   
+
+
+   
+
+
+  
+
+</section>
+
+
+<!-- =====================================
+     STREAK
+===================================== -->
+
+<section id="streak" class="page">
+
+    <div class="hero">
+        <div class="eyebrow">Your Progress</div>
+        <h1>🔥 Streak</h1>
+        <p>Consistency makes your detective skills stronger.</p>
+    </div>
+
+
+    <div class="streak-big">
+
+        <div class="streak-fire">🔥</div>
+
+        <h1>7 Days</h1>
+
+        <p>
+            Amazing! Keep your streak alive.
+        </p>
+
+    </div>
+
+
+    <div class="card week-card">
+
+        <div class="week">
+
+            <div class="day done">
+                <div class="day-name">MON</div>
+                <div class="day-circle">✓</div>
+            </div>
+
+            <div class="day done">
+                <div class="day-name">TUE</div>
+                <div class="day-circle">✓</div>
+            </div>
+
+            <div class="day done">
+                <div class="day-name">WED</div>
+                <div class="day-circle">✓</div>
+            </div>
+
+            <div class="day done">
+                <div class="day-name">THU</div>
+                <div class="day-circle">✓</div>
+            </div>
+
+            <div class="day done">
+                <div class="day-name">FRI</div>
+                <div class="day-circle">✓</div>
+            </div>
+
+            <div class="day done">
+                <div class="day-name">SAT</div>
+                <div class="day-circle">✓</div>
+            </div>
+
+            <div class="day today">
+                <div class="day-name">SUN</div>
+                <div class="day-circle">🔥</div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="card reward-card">
+
+        <div class="gift">🎁</div>
+
+        <h3>7-Day Reward</h3>
+
+        <p>
+            You've unlocked a special reward.
+        </p>
+
+        <button class="claim"
+                onclick="claimReward()">
+            Claim +100 ⭐
+        </button>
+
+    </div>
+
+
+    <div class="section-title">
+        <h2>Streak Tips</h2>
+    </div>
+
+    <div class="card" style="padding:17px;">
+
+        <p style="font-size:12px;line-height:1.6;color:var(--muted);">
+            Complete one investigation or challenge
+            every day to keep your streak alive.
+            Your streak helps you build consistent
+            digital-literacy habits.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     RANK
+===================================== -->
+
+<section id="rank" class="page">
+
+    <div class="hero">
+        <div class="eyebrow">Detective Leaderboard</div>
+        <h1>🏆 Your Rank</h1>
+        <p>See how your detective skills compare.</p>
+    </div>
+
+
+    <div class="rank-hero">
+
+        <div class="rank-trophy">🏆</div>
+
+        <div class="rank-number">#12</div>
+
+        <p>2,380 Points</p>
+
+    </div>
+
+
+    <div class="rank-tabs">
+
+        <button class="rank-tab active">
+            Weekly
+        </button>
+
+        <button class="rank-tab">
+            Monthly
+        </button>
+
+        <button class="rank-tab">
+            All Time
+        </button>
+
+    </div>
+
+
+    <div class="card leaderboard">
+
+        <div class="leader">
+
+            <div class="medal">🥇</div>
+
+            <div class="leader-avatar">🕵️</div>
+
+            <div class="leader-info">
+                <strong>Alex</strong>
+                <span>Legendary Detective</span>
+            </div>
+
+            <div class="leader-points">
+                4,820 ⭐
+            </div>
+
+        </div>
+
+
+        <div class="leader">
+
+            <div class="medal">🥈</div>
+
+            <div class="leader-avatar">👩</div>
+
+            <div class="leader-info">
+                <strong>May</strong>
+                <span>Expert Analyzer</span>
+            </div>
+
+            <div class="leader-points">
+                4,510 ⭐
+            </div>
+
+        </div>
+
+
+        <div class="leader">
+
+            <div class="medal">🥉</div>
+
+            <div class="leader-avatar">🧑</div>
+
+            <div class="leader-info">
+                <strong>Daniel</strong>
+                <span>Fact Hunter</span>
+            </div>
+
+            <div class="leader-points">
+                4,220 ⭐
+            </div>
+
+        </div>
+
+
+        <div class="leader you">
+
+            <div class="medal">12</div>
+
+            <div class="leader-avatar">🕵️</div>
+
+            <div class="leader-info">
+                <strong>You</strong>
+                <span>Fact Hunter</span>
+            </div>
+
+            <div class="leader-points">
+                2,380 ⭐
+            </div>
+
+        </div>
+
+
+        <div class="leader">
+
+            <div class="medal">13</div>
+
+            <div class="leader-avatar">👩</div>
+
+            <div class="leader-info">
+                <strong>Anna</strong>
+                <span>Clue Spotter</span>
+            </div>
+
+            <div class="leader-points">
+                2,310 ⭐
+            </div>
+
+        </div>
+
+
+        <div class="leader">
+
+            <div class="medal">14</div>
+
+            <div class="leader-avatar">👨</div>
+
+            <div class="leader-info">
+                <strong>John</strong>
+                <span>Clue Spotter</span>
+            </div>
+
+            <div class="leader-points">
+                2,250 ⭐
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     TRENDING
+===================================== -->
+
+<section id="trending" class="page">
+
+    <div class="hero">
+
+        <div class="eyebrow">Stay Alert</div>
+
+        <h1><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 7-8"/><path d="M14 7h6v6"/></svg> Trending Scams</h1>
+
+        <p>
+            Learn about deceptive content
+            people are seeing right now.
+        </p>
+
+    </div>
+
+
+    <div class="categories">
+
+        <button class="category active">
+            All
+        </button>
+
+        <button class="category">
+            💼 Jobs
+        </button>
+
+        <button class="category">
+            🏦 Banking
+        </button>
+
+        <button class="category">
+            🛍️ Shopping
+        </button>
+
+        <button class="category">
+            ❤️ Health
+        </button>
+
+        <button class="category">
+            📱 Social
+        </button>
+
+    </div>
+
+
+    <div id="scamList">
+
+        <div class="card scam-card">
+
+                <div class="scam-image">
+    <img src="scam.jpg" alt="Job scam">
+                <span class="risk">HIGH RISK</span>
+            </div>
+
+            <div class="scam-content">
+
+                <h3>Fake Job Recruitment</h3>
+
+                <div class="quote">
+                    "Pay a registration fee to secure
+                    your job immediately."
+                </div>
+
+                <div class="warning-list">
+                    <span class="warning">💰 Upfront Payment</span>
+                    <span class="warning">⏰ Urgency</span>
+                    <span class="warning">👑 Fake Authority</span>
+                </div>
+
+                <button class="explore"
+                        onclick="openScam(0)">
+                    Explore →
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="card scam-card">
+
+            <div class="scam-image">
+    <img src="scam2.png" alt="Banking scam">
+                <span class="risk">HIGH RISK</span>
+            </div>
+            <div class="scam-content">
+
+                <h3>Fake Banking Alert</h3>
+
+                <div class="quote">
+                    "Your account will be suspended
+                    within 30 minutes."
+                </div>
+
+                <div class="warning-list">
+                    <span class="warning">⏰ Urgency</span>
+                    <span class="warning">🔗 Suspicious Link</span>
+                    <span class="warning">😨 Fear</span>
+                </div>
+
+                <button class="explore"
+                        onclick="openScam(1)">
+                    Explore →
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="card scam-card">
+  <div class="scam-image">
+    <img src="scam3.png" alt="Job scam">
+                <span class="risk">HIGH RISK</span>
+            </div>
+            <div class="scam-content">
+
+                <h3>Fake Giveaway</h3>
+
+                <div class="quote">
+                    "Congratulations! You've won a
+                    brand new phone."
+                </div>
+
+                <div class="warning-list">
+                    <span class="warning">🎁 Fake Prize</span>
+                    <span class="warning">🔗 Link</span>
+                </div>
+
+                <button class="explore"
+                        onclick="openScam(2)">
+                    Explore →
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     INVESTIGATE
+===================================== -->
+
+<section id="investigate" class="page">
+
+    <div class="investigate-hero">
+
+        <div class="detective-illustration">
+            🕵️
+        </div>
+
+        <h1>
+            Let's investigate.
+        </h1>
+
+        <p>
+            Don't just ask if it's fake.
+            Let's discover the clues together.
+        </p>
+
+    </div>
+
+    <!-- Hidden file inputs -->
+    <input id="imageUpload" type="file" accept="image/*" hidden onchange="handleInvestigationFile(this, 'image')">
+    <input id="videoUpload" type="file" accept="video/*" hidden onchange="handleInvestigationFile(this, 'video')">
+
+    <!-- ChatGPT Style Chat Input Box -->
+    <div class="chat-input-box">
+        <!-- Attached media preview.
+             The preview sits ABOVE the text box, so attaching a photo/video
+             never removes the area where the user can type. -->
+        <div id="mediaPreview" class="media-preview-container" aria-live="polite">
+            <div class="media-preview-card">
+                <img id="mediaPreviewThumb" class="preview-thumb" src="" alt="Attached photo preview">
+                <video id="mediaPreviewVideo" class="preview-thumb preview-video" controls playsinline preload="metadata"></video>
+                <div class="media-preview-details">
+                    <strong id="mediaPreviewType">Attachment</strong>
+                    <span id="mediaPreviewName" class="preview-info"></span>
+                </div>
+                <button type="button" class="remove-media-btn" onclick="clearSelectedMedia()" title="Remove attachment" aria-label="Remove attachment">✕</button>
+            </div>
+        </div>
+
+        <!-- Textarea ALWAYS remains available, including after photo/video upload -->
+        <textarea id="investigationInput" class="chat-textarea" placeholder="Message Scammive about this content..." aria-label="Message Scammive"></textarea>
+
+        <!-- Bottom Action Toolbar -->
+        <div class="chat-toolbar">
+            <div class="toolbar-left">
+                <button type="button" class="icon-btn" onclick="document.getElementById('imageUpload').click()" aria-label="Upload Photo" title="Upload Photo">🖼️</button>
+                <button type="button" class="icon-btn" onclick="document.getElementById('videoUpload').click()" aria-label="Upload Video" title="Upload Video">🎥</button>
+                <button type="button" class="icon-btn" onclick="startVoiceInput()" aria-label="Record voice message" title="Record voice message">🎙️</button>
+            </div>
+            <button type="button" class="send-btn" onclick="submitInvestigation()" aria-label="Analyse text">➤</button>
+        </div>
+    </div>
+
+    <p id="selectedEvidence" class="evidence-note" style="display:none;"></p>
+
+</section>
+
+
+
+
+<!-- =====================================
+     CHALLENGES
+===================================== -->
+
+<section id="challenges" class="page">
+
+    <div class="challenge-header">
+
+        <div class="eyebrow">
+            Your Learning Journey
+        </div>
+
+        <h1>🎮 Detective Roadmap</h1>
+
+        <p>
+            Learn. Practice. Level up.
+        </p>
+
+    </div>
+
+
+    <div class="roadmap">
+
+        <div class="road-line"></div>
+
+
+        <div class="level done"
+             onclick="openChallenge(1)">
+
+            <div class="level-info">
+
+                <strong>Rookie Detective</strong>
+
+                <span>Basics</span>
+
+            </div>
+
+            <div class="level-node">
+                ✓
+            </div>
+
+        </div>
+
+
+        <div class="level done"
+             onclick="openChallenge(2)">
+
+            <div class="level-info">
+
+                <strong>Clue Spotter</strong>
+
+                <span>Spot warning signs</span>
+
+            </div>
+
+            <div class="level-node">
+                ✓
+            </div>
+
+        </div>
+
+
+        <div class="level done"
+             onclick="openChallenge(3)">
+
+            <div class="level-info">
+
+                <strong>Pattern Matcher</strong>
+
+                <span>Connect the clues</span>
+
+            </div>
+
+            <div class="level-node">
+                ✓
+            </div>
+
+        </div>
+
+
+        <div class="level current"
+             onclick="openChallenge(4)">
+
+            <div class="level-info">
+
+                <strong>Fact Hunter</strong>
+
+                <span>Investigate real cases</span>
+
+            </div>
+
+            <div class="level-node">
+                🕵️
+            </div>
+
+        </div>
+
+
+        <div class="level locked"
+             onclick="lockedLevel()">
+
+            <div class="level-info">
+
+                <strong>Expert Analyzer</strong>
+
+                <span>Unlock at Level 5</span>
+
+            </div>
+
+            <div class="level-node">
+                🔒
+            </div>
+
+        </div>
+
+
+        <div class="level locked"
+             onclick="lockedLevel()">
+
+            <div class="level-info">
+
+                <strong>Legendary Detective</strong>
+
+                <span>Advanced cases</span>
+
+            </div>
+
+            <div class="level-node">
+                🔒
+            </div>
+
+        </div>
+
+
+        <div class="level locked"
+             onclick="lockedLevel()">
+
+            <div class="level-info">
+
+                <strong>Master Detective</strong>
+
+                <span>Final challenge</span>
+
+            </div>
+
+            <div class="level-node">
+                🔒
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     PROFILE
+===================================== -->
+
+<section id="profile" class="page">
+
+    <div class="profile-header">
+
+        <div class="avatar">
+            🕵️
+        </div>
+
+        <h1>Yin Myat Noe Oo</h1>
+
+        <p>🕵️ Fact Hunter</p>
+
+    </div>
+
+    <div class="profile-account-actions">
+        <button class="account-action primary" onclick="openSettings()">Edit account</button>
+        <button class="account-action" onclick="openAuth('signin')">Sign in / Sign up</button>
+    </div>
+
+
+    <div class="stats-grid">
+
+        <div class="card stat">
+            <div class="stat-icon">🔥</div>
+            <strong>7</strong>
+            <span>Day Streak</span>
+        </div>
+
+        <div class="card stat">
+            <div class="stat-icon">⭐</div>
+            <strong>2,380</strong>
+            <span>Points</span>
+        </div>
+
+        <div class="card stat">
+            <div class="stat-icon">🏆</div>
+            <strong>#12</strong>
+            <span>Ranking</span>
+        </div>
+
+        <div class="card stat">
+            <div class="stat-icon">🔎</div>
+            <strong>24</strong>
+            <span>Investigations</span>
+        </div>
+
+    </div>
+
+
+    <div class="section-title">
+        <h2>🛡️ Digital Immunity</h2>
+    </div>
+
+    <div class="card immunity-card">
+
+        <div class="immunity-header">
+
+            <div class="immunity-title">
+
+                <div class="immunity-title-icon">
+                    🛡️
+                </div>
+
+                <div>
+                    <strong>Digital Immunity</strong>
+                    <span>Keep practicing.</span>
+                </div>
+
+            </div>
+
+            <div class="immunity-score">
+                78
+            </div>
+
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill" style="width:78%"></div>
+        </div>
+
+    </div>
+
+
+    
+       
+
+
+    <div class="section-title">
+        <h2>Recent Investigations</h2>
+    </div>
+
+
+    <div class="card">
+
+        <div class="leader">
+            <div class="leader-avatar">💼</div>
+
+            <div class="leader-info">
+                <strong>Fake Job Recruitment</strong>
+                <span>Today</span>
+            </div>
+
+            <div class="leader-points">
+                +80 ⭐
+            </div>
+        </div>
+
+
+        <div class="leader">
+            <div class="leader-avatar">🏦</div>
+
+            <div class="leader-info">
+                <strong>Fake Banking Alert</strong>
+                <span>Yesterday</span>
+            </div>
+
+            <div class="leader-points">
+                +60 ⭐
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================
+     ACCOUNT SETTINGS
+===================================== -->
+<section id="settings" class="page">
+    <div class="settings-card card">
+        <div class="settings-title">
+            <h2>Account settings</h2>
+            <button class="settings-back" onclick="openPage('profile')">← Profile</button>
+        </div>
+        <p class="auth-note" style="text-align:left;margin-top:5px;">Personalize your detective profile and keep your account details up to date.</p>
+        <div class="settings-avatar-row">
+            <div class="settings-avatar">🕵️</div>
+            <div><strong id="settingsPreviewName">Yin Myat Noe Oo</strong><span id="settingsPreviewBio">Fact Hunter</span></div>
+        </div>
+        <div class="form-field"><label for="settingsName">Display name</label><input id="settingsName" type="text" value="Yin Myat Noe Oo" /></div>
+        <div class="form-field"><label for="settingsBio">Bio</label><textarea id="settingsBio">Fact Hunter</textarea></div>
+        <div class="form-field"><label for="settingsEmail">Email</label><input id="settingsEmail" type="email" value="detective@example.com" /></div>
+        <div class="form-field"><label for="settingsRole">Detective title</label><select id="settingsRole"><option>Fact Hunter</option><option>Clue Spotter</option><option>Expert Analyzer</option><option>Master Detective</option></select></div>
+        <button class="settings-save" onclick="saveSettings()">Save changes</button>
+        <button class="auth-secondary" onclick="signOut()">Sign out</button>
+    </div>
+</section>
+
+<!-- =====================================
+     BOTTOM NAVIGATION
+===================================== -->
+
+<nav class="bottom-nav">
+
+    <button class="nav-item active"
+            data-page="home"
+            onclick="openPage('home')">
+
+        <div class="nav-icon">🏠</div>
+        Home
+
+    </button>
+
+
+    <button class="nav-item"
+            data-page="trending"
+            onclick="openPage('trending')">
+
+        <div class="nav-icon"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 7-8"/><path d="M14 7h6v6"/></svg></div>
+        Trending
+
+    </button>
+
+
+    <button class="nav-item"
+            data-page="investigate"
+            onclick="openPage('investigate')">
+
+        <div class="nav-icon">🔎</div>
+        Investigate
+
+    </button>
+
+
+    <button class="nav-item"
+            data-page="challenges"
+            onclick="openPage('challenges')">
+
+        <div class="nav-icon">🎮</div>
+        Challenges
+
+    </button>
+
+
+    <button class="nav-item"
+            data-page="profile"
+            onclick="openPage('profile')">
+
+        <div class="nav-icon">👤</div>
+        Profile
+
+    </button>
+
+</nav>
+
+
+
+<!-- =====================================
+     AUTHENTICATION OVERLAY
+===================================== -->
+<div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+        <div class="auth-brand"><div class="auth-brand-mark">🛡️</div><h1>Welcome to Scammive</h1><p>Build your digital immunity, one clue at a time.</p></div>
+        <div class="auth-tabs"><button id="signinTab" class="auth-tab active" onclick="switchAuth('signin')">Sign in</button><button id="signupTab" class="auth-tab" onclick="switchAuth('signup')">Create account</button></div>
+        <form id="signinForm" class="auth-form active" onsubmit="submitAuth(event,'signin')">
+            <div class="form-field"><label for="signinEmail">Email</label><input id="signinEmail" type="email" placeholder="you@example.com" required /></div>
+            <div class="form-field"><label for="signinPassword">Password</label><input id="signinPassword" type="password" placeholder="Enter your password" required /></div>
+            <button class="auth-primary" type="submit">Sign in</button>
+            <p class="auth-note">Demo mode: your session is stored locally in this browser.</p>
+        </form>
+        <form id="signupForm" class="auth-form" onsubmit="submitAuth(event,'signup')">
+            <div class="form-field"><label for="signupName">Your name</label><input id="signupName" type="text" placeholder="What should we call you?" required /></div>
+            <div class="form-field"><label for="signupEmail">Email</label><input id="signupEmail" type="email" placeholder="you@example.com" required /></div>
+            <div class="form-field"><label for="signupPassword">Password</label><input id="signupPassword" type="password" placeholder="Create a password" minlength="6" required /></div>
+            <button class="auth-primary" type="submit">Create account</button>
+        </form>
+        <button class="auth-secondary" onclick="closeAuth()">Continue as guest</button>
+    </div>
+</div>
+
+<!-- =====================================
+     MODAL
+===================================== -->
+
+<div id="modalOverlay" class="modal-overlay">
+
+    <div class="modal">
+
+        <div class="modal-handle"></div>
+
+        <button class="close-modal"
+                onclick="closeModal()">
+            ✕
+        </button>
+
+        <div id="modalContent"></div>
+
+    </div>
+
+</div>
+
+
+<div id="toast" class="toast"></div>
+
+
+<script>
+
+/* =========================================
+   GLOBAL STATE
+========================================= */
+
+let points = 2380;
+
+let currentQuestion = 0;
+
+let investigationScore = 0;
+
+let challengeScore = 0;
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+function openPage(pageId) {
+
+    document.querySelectorAll(".page")
+        .forEach(page => {
+            page.classList.remove("active");
+        });
+
+    const page = document.getElementById(pageId);
+
+    if (page) {
+        page.classList.add("active");
+    }
+
+    document.querySelectorAll(".nav-item")
+        .forEach(item => {
+
+            item.classList.remove("active");
+
+            if (item.dataset.page === pageId) {
+                item.classList.add("active");
+            }
+
+        });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "auto"
+    });
+}
+
+
+/* =========================================
+   POINTS
+========================================= */
+
+function addPoints(amount) {
+
+    points += amount;
+
+    document.getElementById("points").textContent =
+        points.toLocaleString();
+
+    showToast(`⭐ +${amount} points!`);
+}
+
+
+/* =========================================
+   TOAST
+========================================= */
+
+let toastTimer;
+
+function showToast(message) {
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    }, 2200);
+}
+
+
+function startVoiceInput() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const input = document.getElementById("investigationInput");
+    if (!input) return;
+    if (!SpeechRecognition) {
+        showToast("Voice input is not supported in this browser");
+        return;
+    }
+    const recognition = new SpeechRecognition();
+    recognition.lang = "en-US";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    recognition.onstart = () => showToast("🎙️ Listening for suspicious content...");
+    recognition.onresult = event => {
+        input.value = Array.from(event.results).map(result => result[0].transcript).join(" ");
+        input.focus();
+        showToast("Voice message captured. Review it before analysing.");
+    };
+    recognition.onerror = event => showToast(event.error === "not-allowed" ? "Microphone permission was denied" : "Voice input could not be captured");
+    recognition.start();
+}
+
+/* =========================================
+   NOTIFICATIONS
+========================================= */
+
+function showNotifications() {
+
+    openModal(`
+        <h2>🔔 Notifications</h2>
+
+        <div class="modal-section">
+            <strong>🔥 Your 7-day streak is alive!</strong>
+            <p>Complete today's activity to keep it going.</p>
+        </div>
+
+        <div class="modal-section">
+            <strong>🎮 New challenge available</strong>
+            <p>Fact Hunter is ready for you.</p>
+        </div>
+
+        <div class="modal-section">
+            <strong>🏆 You moved to #12</strong>
+            <p>You're getting closer to the top 10!</p>
+        </div>
+
+        <div class="modal-section">
+            <strong>🔥 New trending scam</strong>
+            <p>A fake recruitment scam is spreading.</p>
+        </div>
+
+        <div class="modal-section">
+            <strong>💬 Someone replied to you</strong>
+            <p>May replied to your investigation comment.</p>
+        </div>
+    `);
+
+}
+
+
+/* =========================================
+   MODAL
+========================================= */
+
+function openModal(content) {
+
+    document.getElementById("modalContent")
+        .innerHTML = content;
+
+    document.getElementById("modalOverlay")
+        .classList.add("show");
+
+}
+
+
+function closeModal() {
+
+    document.getElementById("modalOverlay")
+        .classList.remove("show");
+
+}
+
+
+document.getElementById("modalOverlay")
+    .addEventListener("click", function(e) {
+
+        if (e.target === this) {
+            closeModal();
+        }
+
+    });
+
+
+/* =========================================
+   STREAK
+========================================= */
+
+function claimReward() {
+
+    addPoints(100);
+
+    showToast("🎁 7-day reward claimed!");
+
+}
+
+
+/* =========================================
+   TRENDING CASES
+========================================= */
+
+const scamCases = [
+
+    {
+        title: "Fake Job Recruitment",
+        image: "scam.jpg",
+        risk: "HIGH RISK",
+        description:
+            "A fake recruitment message asks user to pay a registration fee before receiving a job.",
+        clues: [
+            "💰 Upfront payment",
+            "⏰ Artificial urgency",
+            "👑 Fake authority"
+        ],
+        explanation:
+            "Legitimate employers generally do not require applicants to pay unexpected registration fees to secure a job. The pressure to act quickly is another warning sign."
+    },
+
+    {
+        title: "Fake Banking Alert",
+        emoji: "🏦",
+        risk: "HIGH RISK",
+        description:
+            "A message claims that a user's bank account will be suspended unless they immediately click a supplied link.",
+        clues: [
+            "⏰ Extreme urgency",
+            "🔗 Suspicious link",
+            "😨 Fear manipulation"
+        ],
+        explanation:
+            "Scammers often impersonate financial institutions and create fear about account suspension. Users should independently visit their bank's official website or app rather than using links from suspicious messages."
+    },
+
+    {
+        title: "Fake Giveaway",
+        emoji: "🎁",
+        risk: "SUSPICIOUS",
+        description:
+            "A social media post claims that the user has won a valuable prize despite never entering a competition.",
+        clues: [
+            "🎁 Unexpected prize",
+            "🔗 Suspicious link",
+            "💳 Possible payment"
+        ],
+        explanation:
+            "Unexpected prizes are a common scam technique. A request for payment or personal information to claim a prize is a major warning sign."
+    }
+
+];
+
+
+function openScam(index) {
+
+    const scam = scamCases[index];
+
+    openModal(`
+
+        <div style="
+            height:180px;
+            border-radius:20px;
+            background:#eadfce;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:70px;
+            margin-bottom:18px;
+        ">
+<img 
+                src="${scam.image}" 
+                alt="${scam.title}"
+                style="
+                    width:100%;
+                    height:190px;
+                    object-fit:cover;
+                    border-radius:20px;
+                    display:block;
+                "
+            >        </div>
+
+        <span class="risk">
+            ${scam.risk}
+        </span>
+
+        <h2 style="margin-top:20px;">
+            ${scam.title}
+        </h2>
+
+        <p>
+            ${scam.description}
+        </p>
+
+        <div class="modal-section">
+
+            <strong>
+                🔎 Why is it suspicious?
+            </strong>
+
+            ${scam.clues.map(clue => `
+                <div style="
+                    padding:8px 0;
+                    font-size:12px;
+                    color:var(--text);
+                ">
+                    ${clue}
+                </div>
+            `).join("")}
+
+        </div>
+
+        <div class="modal-section">
+
+            <strong>
+                🤖 AI Explanation
+            </strong>
+
+            <p>
+                ${scam.explanation}
+            </p>
+
+        </div>
+
+        <div class="modal-section">
+
+            <strong>
+                🛡️ What should you do?
+            </strong>
+
+            <p>
+                Pause before responding. Verify the
+                organization independently and never
+                provide sensitive information because
+                a message pressures you to act.
+            </p>
+
+        </div>
+
+        <button
+            onclick="starttCaseInvestigation(${index})"
+            style="
+                width:100%;
+                padding:15px;
+                margin-top:14px;
+                background:var(--green);
+                color:white;
+                border-radius:16px;
+                font-weight:900;
+            "
+        >
+            🔎 Investigate This Case
+        </button>
+
+    `);
+
+}
+
+
+/* =========================================
+   INVESTIGATION
+========================================= */
+let investigationEvidence = { type: "text", name: "Typed content", text: "" };
+let investigationCase = null;
+let investigationSteps = [];
+let investigationAnswered = false;
+let investigationFinalChoice = null;
+
+function handleInvestigationFile(input, type) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+
+    // Keep the attachment and typed message as two separate pieces of evidence.
+    investigationEvidence = {
+        type,
+        name: file.name,
+        text: document.getElementById("investigationInput")?.value.trim() || "",
+        file
+    };
+
+    const previewContainer = document.getElementById("mediaPreview");
+    const previewThumb = document.getElementById("mediaPreviewThumb");
+    const previewVideo = document.getElementById("mediaPreviewVideo");
+    const previewName = document.getElementById("mediaPreviewName");
+    const previewType = document.getElementById("mediaPreviewType");
+    const chatBox = document.querySelector(".chat-input-box");
+    const textInput = document.getElementById("investigationInput");
+
+    // Clean up the previous object URL before creating a new one.
+    if (window.scammiveMediaUrl) {
+        URL.revokeObjectURL(window.scammiveMediaUrl);
+    }
+
+    window.scammiveMediaUrl = URL.createObjectURL(file);
+
+    previewName.textContent = file.name;
+    previewType.textContent = type === "video" ? "Video attached" : "Photo attached";
+
+    if (type === "image") {
+        previewThumb.src = window.scammiveMediaUrl;
+        previewThumb.style.display = "block";
+        previewVideo.pause();
+        previewVideo.removeAttribute("src");
+        previewVideo.load();
+        previewVideo.style.display = "none";
+    } else {
+        previewThumb.removeAttribute("src");
+        previewThumb.style.display = "none";
+        previewVideo.src = window.scammiveMediaUrl;
+        previewVideo.style.display = "block";
+    }
+
+    previewContainer.classList.add("active");
+    chatBox?.classList.add("has-attachment");
+
+    // This is the important ChatGPT-style behavior:
+    // selecting an attachment does NOT open the analysis modal.
+    // The user can now type a message and then press Send.
+    if (textInput) {
+        textInput.focus();
+        textInput.placeholder = type === "video"
+            ? "Add a message about this video..."
+            : "Add a message about this photo...";
+    }
+
+    showToast(`${type === "video" ? "🎥 Video" : "🖼️ Photo"} attached. You can type a message now.`);
+}
+
+function clearSelectedMedia() {
+    const textInput = document.getElementById("investigationInput");
+    const previewContainer = document.getElementById("mediaPreview");
+    const previewThumb = document.getElementById("mediaPreviewThumb");
+    const previewVideo = document.getElementById("mediaPreviewVideo");
+    const previewName = document.getElementById("mediaPreviewName");
+    const previewType = document.getElementById("mediaPreviewType");
+    const chatBox = document.querySelector(".chat-input-box");
+
+    if (window.scammiveMediaUrl) {
+        URL.revokeObjectURL(window.scammiveMediaUrl);
+        window.scammiveMediaUrl = null;
+    }
+
+    document.getElementById("imageUpload").value = "";
+    document.getElementById("videoUpload").value = "";
+
+    previewContainer.classList.remove("active");
+    previewThumb.removeAttribute("src");
+    previewVideo.pause();
+    previewVideo.removeAttribute("src");
+    previewVideo.load();
+    previewThumb.style.display = "block";
+    previewVideo.style.display = "none";
+    previewName.textContent = "";
+    previewType.textContent = "Attachment";
+    chatBox?.classList.remove("has-attachment");
+
+    investigationEvidence = {
+        type: "text",
+        name: "Typed content",
+        text: textInput?.value.trim() || ""
+    };
+
+    if (textInput) {
+        textInput.placeholder = "Message Scammive about this content...";
+        textInput.focus();
+    }
+}
+
+function submitInvestigation() {
+    const input = document.getElementById("investigationInput");
+    const text = input ? input.value.trim() : "";
+    const hasMedia = investigationEvidence.type === "image" || investigationEvidence.type === "video";
+
+    // Allow: text only, media only, or media + text.
+    if (!text && !hasMedia) {
+        showToast("Type a message or attach a photo/video first.");
+        if (input) input.focus();
+        return;
+    }
+
+    if (text) {
+        investigationEvidence.text = text;
+    }
+
+    // Only SEND starts the guided analysis.
+    startInvestigation(investigationEvidence.type);
+}
+
+function startCaseInvestigation(index) {
+    const scam = scamCases[index];
+    if (!scam) return;
+    investigationCase = scam;
+    investigationEvidence = {
+        type: "case",
+        name: scam.title,
+        text: `${scam.title}. ${scam.description} ${scam.clues.join(". ")}`
+    };
+    closeModal();
+    startInvestigation("case");
+}
+function starttCaseInvestigation(index) {
+    const scam = scamCases[index];
+    if (!scam) return;
+    investigationCase = scam;
+    investigationEvidence = {
+        type: "case",
+        name: scam.title,
+        text: `${scam.title}. ${scam.description} ${scam.clues.join(". ")}`
+    };
+    closeModal();
+    starttInvestigation("case");
+}
+
+function makeCaseClaimSteps(scam) {
+    if (scam.title === "Fake Banking Alert") {
+        return [
+            {stage:"claim",label:"Suspicious claim 1 of 2",token:"ACCOUNT SUSPENSION THREAT",line:"Your bank account will be suspended unless you click this link immediately.",question:"How should you check a message claiming your bank account will be suspended?",answers:["Open your bank's official app or website independently", "Click the supplied link immediately", "Reply with your password to prove ownership"],correct:0,explanation:"Banks should be contacted through an independently verified website, app, or phone number. A threat combined with a supplied link is not proof that the message is from your bank.",sources:[{name:"FTC: Phishing scams",url:"https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"},{name:"CISA: Phishing guidance",url:"https://www.cisa.gov/stopthinkconnect"}]},
+            {stage:"claim",label:"Suspicious claim 2 of 2",token:"SUSPICIOUS LINK",line:"The message supplies a link and pressures you to use it.",question:"What is the safest way to inspect a bank alert link?",answers:["Do not use the message link; navigate to the official bank site yourself", "Click it first and check later", "Forward it to friends to ask if it looks real"],correct:0,explanation:"Links can lead to fake login pages. Use contact details and websites that you find independently.",sources:[{name:"FTC: Phishing scams",url:"https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"}]}
+        ];
+    }
+    if (scam.title === "Fake Giveaway") {
+        return [
+            {stage:"claim",label:"Suspicious claim 1 of 2",token:"UNEXPECTED PRIZE",line:"You won a valuable prize even though you never entered a competition.",question:"What should you ask before believing an unexpected prize message?",answers:["Whether you actually entered and whether the organizer can be independently verified", "Whether the prize image looks expensive", "Whether the message says you are lucky"],correct:0,explanation:"An unexpected prize has no trustworthy basis if you never entered. Verify the organizer independently before sharing information.",sources:[{name:"FTC: Prize and sweepstakes scams",url:"https://consumer.ftc.gov/articles/fake-prize-sweepstakes-and-lottery-scams"}]},
+            {stage:"claim",label:"Suspicious claim 2 of 2",token:"PAYMENT TO CLAIM",line:"The message may require a fee or personal information before releasing the prize.",question:"What is a major warning sign in a prize claim?",answers:["A request to pay money or share sensitive information first", "A clear official rules page found independently", "A prize you knowingly entered to win"],correct:0,explanation:"Scammers often use fake prizes to collect payment or personal data. Do not pay to receive an unexpected reward.",sources:[{name:"FTC: Prize and sweepstakes scams",url:"https://consumer.ftc.gov/articles/fake-prize-sweepstakes-and-lottery-scams"}]}
+        ];
+    }
+    return [
+        {stage:"claim",label:"Question 1",token:"SOURCE CHECK",line:"Check The main source first before analyzing",question:"Which source u get this Where did you get this ob recruitment message from?",answers:["You found it on a social media feed or random website shared by an unknown account or recruiter.", "You received it directly through an official corporate hiring portal you applied to", "You downloaded it from an official government employment office website."],correct:0,explanation:"The source of a recruitment message is an important first clue. If the message comes from an unknown social media account, random website, or unverified recruiter, you should be more cautious because scammers can easily create fake profiles and recruitment advertisements.",sources:[{name:"FTC: Job scams",url:"https://consumer.ftc.gov/articles/job-scams"}]},
+        {stage:"claim",label:"Question 2",token:"INDEPENDENT CHECKING",line:"Check external steps to analyze ",question:"What external steps should you take to confirm if this job offer is legitimate?",answers:["Reply to the message asking the recruiter to explain why they chose you.", "Go directly to the company's official career website or contact their verified HR department to check if the position actually exists", "Assume the job is real because the message uses professional corporate wording."],correct:1,explanation:"The safest way to verify a job offer is to independently contact the company using information you find yourself. Go directly to the company's official website, find its careers page, and check whether the position exists. You can also contact the company's verified HR department..",sources:[{name:"FTC: Job scams",url:"https://consumer.ftc.gov/articles/job-scams"}]},
+        {stage:"emotion",label:"Question 3",token:"Analyse Clues from the contents",line:"asks you to pay an upfront registration fee immediately to secure a job offer.",question:"Analysing the suspicious content and clues from textLooking at the specific text requirements, what financial demand creates a suspicious red flag right away?",answers:["Inviting you to a scheduled interview at a corporate office", "Asking you to submit a standard resume and employment history form.", "Requiring an unexpected upfront payment or registration fee before you are even allowed to start working"],correct:1,explanation:"Scammers can use extraordinary rewards to create excitement, greed, or hope. Those emotions can make people ignore missing evidence and act too quickly.",sources:[{name:"FTC: Job scams",url:"https://consumer.ftc.gov/articles/job-scams"}]},
+        {stage:"action",label:"Question 4",token:"REQUESTED ACTION",line:"The offer may be trying to move the target from believing to acting.",question:"What should you do when an opportunity asks you to pay, send documents, share codes, or click a link before verification?",answers:["Stop and independently verify the employer or source before doing anything", "Send the information quickly so you do not lose the opportunity", "Pay a fee because legitimate jobs always require one"],correct:0,explanation:"Do not send money or sensitive information to get a job or prove interest. Verify the employer through contact details you find independently, not through the suspicious message.",sources:[{name:"FTC: Job scams",url:"https://consumer.ftc.gov/articles/job-scams"}]},
+ 
+        ];
+}
+
+function escapeInvestigationHTML(value = "") {
+    return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#039;"}[char]));
+}
+
+function sourceLinks(sources = []) {
+    return sources.map(source => `<a href="${source.url}" target="_blank" rel="noopener" style="color:var(--green-dark);font-weight:800;">${escapeInvestigationHTML(source.name)}</a>`).join(" · ");
+}
+
+function makeClaimSteps(text = "", type = "text") {
+    const normalized = text.toLowerCase();
+
+    // USPS package-delay phishing/scam scenario.
+    // When the user enters a message containing USPS + the suspicious tracking
+    // domain, show the four-question lesson requested for this exact example.
+    const isUspsPackageScam =
+        normalized.includes("usps") &&
+        (normalized.includes("usps-track-help-pkg.com") ||
+         normalized.includes("package is delayed") ||
+         normalized.includes("incomplete delivery address"));
+ 
+
+    if (isUspsPackageScam) {
+        return [
+            {
+                stage: "source",
+                label: "Question 1 ",
+                token: "Check the source",
+                line: "Check The main source first before analyzing",
+                question: "Which source u get this Where did you get this message from?",
+                answers: [
+                    "You found it in a text message or online feed sent by an unknown source.",
+                    "You received it directly inside an official, logged postal service mobile application.",
+                    "You downloaded it from an official government tracking portal"
+                ],
+                correct: 0,
+                explanation: "The message comes from an unknown/unverified source, such as an unsolicited text. USPS warns that scammers commonly use fake package-delivery texts to trick people.",
+                sources: [{name: "USPS", url: "https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams?utm_source=chatgpt.com"}]
+            },
+            {
+                stage: "verification",
+                label: "Question 2 ",
+                token: "INDEPENDENT CHECKING",
+                line: "Check external steps to analyze",
+                question: "What external steps should you take to confirm if this package delivery claim is actually true?",
+                answers: [
+                    "Forward the message to social media to see if others received it.",
+                    "Reply directly to the text message asking the sender to prove who they are.",
+                    "Open the official postal app or type the verified website directly into your browser to check your tracking code."
+                ],
+                correct: 2,
+                explanation: "Do not click the message's link. Instead, open the official USPS website/app yourself and check the tracking number independently. This prevents scammers from controlling the verification process.",
+                sources: [{name: "USPS", url: "https://www.usps.com/"}, {name: "FTC: Phishing scams", url: "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"}]
+            },
+            {
+                stage: "emotion",
+                label: "Question 3",
+                token: "Clues from The content to analyze",
+                line: "The message says Your package is delayed due to an incomplete delivery address.you have only 24 hours before the package is returned. ",
+                question: "Analysing the suspicious content and clues from textLooking at the specific words used in the message, which phrase creates a suspicious red flag right away?",
+                answers: [
+                    "Mentioning a package being delayed during transit.",
+                    "U.S. Postal Service Alert as a standard notification header",
+                    "incomplete delivery address paired with a demand to update details immediately via a link."
+                ],
+                correct: 2,
+                explanation: "Incomplete delivery address + within 24 hours creates two red flags: a fake delivery problem and urgency to make you act quickly without thinking.",
+                sources: [{name: "FTC: Phishing scams", url: "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"}]
+            },
+            {
+                stage: "action",
+                label: "Question 4 ",
+                token: "Requested Action",
+                line: "The message asks you to click usps-track-help-pkg.com and update your address within 24 hours.",
+                question: "The text asks you to click an unverified link (usps-track-help-pkg.com) and update your address within 24 hours. What is the safest response?",
+                answers: [
+                    "Do not click the link; manually visit usps.com or use the official USPS app to check tracking status.",
+                    "Click the link quickly so your package isn't returned to the sender.",
+                    "Pay a small address update fee directly on the linked website since it seems minimal."
+                ],
+                correct: 0,
+                explanation: "Do not click the unverified link or pay through it. Go directly to the official USPS website or app and check the delivery status there.",
+                sources: [{name: "USPS", url: "https://www.usps.com/"}, {name: "FTC: Phishing scams", url: "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"}]
+            }
+        ];
+    }
+const isUspsPackageimage =
+        normalized.includes("rumor")
+        ;
+         if (isUspsPackageimage) {
+        return [
+            {
+                stage: "source",
+                label: "Question 1 ",
+                token: "Check the source",
+                line: "Check The main source first before analyzing",
+                question: "Which source u get this Where did you get this image from?",
+                answers: [
+                    "You found it on a social media feed or entertainment news site shared online. ",
+                    "You downloaded it directly from an official government archive server.",
+                    "You personally took the photograph with your own camera. "
+                ],
+                correct: 0,
+                explanation: "The image appears to come from an online media/news source, so the original publisher and context should be checked.",
+                sources: [{name: "Dispatch Media", url: "https://www.usps.com/"}]
+            },
+            {
+                stage: "verification",
+                label: "Question 2 ",
+                token: "INDEPENDENT CHECKING",
+                line: "Check external steps to analyze",
+                question: "What external steps should you take to confirm if this package delivery claim is actually true?",
+               answers: [
+                    "Reply to the post asking random commenters if they personally know the people in the car.",
+                    "Check entertainment news archives or perform a reverse image search to see the original publishing date and full report context. ",
+                    "Assume the text caption matches the photo without looking at official news sources."
+                ],
+                correct: 1,
+                explanation: "Reverse image search and reliable news archives can help find the original image, publication date, and surrounding story.",
+                sources: [{name: "YG entertainment", url: "https://www.usps.com/"}, {name: "FTC: Phishing scams", url: "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"}]
+            },
+            {
+                stage: "emotion",
+                label: "Question 3 ",
+                token: "CLUE FROM CONTENT TO ANALYSE",
+                line: "Watch the image closely",
+                question: "Looking at the subjects' faces highlighted in the red circles, what is a key visual clue regarding identity and similar features?",
+                answers: [
+                    "Because individuals can often look similar from profile angles or under heavy winter styling (beanies and scarves), blurry side profiles make positive visual identification difficult without official confirmation.",
+                    "Media photos are always high-definition, making it impossible for faces to be obscured or look similar to anyone else.",
+                    "The red circles are automatically generated by AI to perfectly identify the person's identity, leaving no room for error"
+                ],
+                correct: 0,
+                explanation: "Side profiles, blur, winter clothing, and similar facial features can make identification unreliable without additional confirmation.",
+                sources: [{name: "Blackpink's Jennie,Kai", url: "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"}]
+            },
+            {
+                stage: "action",
+                label: "Question 4 ",
+                token: "Requested Action",
+                line: "Watch The image closely",
+                question: "Looking at the Korean caption text at the bottom discussing agency statements, what is the final clue regarding how such news reports are typically evaluated?",
+                answers: [
+                    "Parking lot photos are always digital illustrations created for promotional movie trailers.Share about this .",
+                    "Any photo published by a news outlet is automatically generated by AI if it contains text captions.Share about this",
+                    "Real media reports are usually evaluated by looking at whether official statements, dates, and full investigative coverage support the headline rather than relying on a single snapshot.Share about this."
+                ],
+                correct: 2,
+                explanation: "Reliable verification should consider official statements, dates, original reporting, and the complete story—not just one photograph.",
+                sources: [{name: "Dating Scandal", url: "https://www.usps.com/"}, {name: "FTC: Phishing scams", url: "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"}]
+            }
+        ];
+    }
+   const isUspsPackage =
+        normalized.includes("bully ")
+        ;
+         if (isUspsPackage) {
+        return [
+            {
+                stage: "source",
+                label: "Question 1 ",
+                token: "Check the source",
+                line: "Check The main source first before analyzing",
+                question: "Which source u get this Where did you get this message from?",
+                answers: [
+                    "downloaded it directly from an official school database.",
+                    "recorded it yourself on your own camera.",
+                    "found it on a social media feed or random website shared by an unknown account. "
+                ],
+                correct: 2,
+                explanation: "The video was found on social media or a random website from an unknown account. An unknown source means the video's authenticity should be checked before trusting it.",
+                sources: [{name: "youtube video link", url: "https://www.usps.com/"}]
+            },
+            {
+                stage: "verification",
+                label: "Question 2 ",
+                token: "INDEPENDENT CHECKING",
+                line: "Check external steps to analyze",
+                question: "What external steps should you take to confirm if this package delivery claim is actually true?",
+               answers: [
+                    "Try to call the school shown in the video to ask if the students are real.",
+                    "Look for telltale signs of AI generation models or check if the account is known for posting synthetic tests.",
+                    "Assume the conversation actually took place because the school uniforms look accurate."
+                ],
+                correct: 1,
+                explanation: "Look for AI-generation clues and check the account's history or whether the video is identified as synthetic. Don't assume it's real simply because the uniforms or school environment look accurate.",
+                sources: [{name: "NIST — Reducing Risks Posed by Synthetic", url: "https://www.usps.com/"}, {name: "FTC: Phishing scams", url: "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"}]
+            },
+            {
+                stage: "emotion",
+                label: "Question 3 ",
+                token: "CLUE FROM CONTENT TO ANALYSE",
+                line: "Watch the video closely",
+                question: "Watch the background students walking down the hallway. What subtle movement clue looks off?",
+                answers: [
+                    " Background actors in school videos never move at all",
+                    "The walking motions and trajectories of the background figures feel slightly unnatural, fluid, or disconnected from real human pacing.",
+                    "People in real life always walk in exact straight lines at the exact same speed."
+                ],
+                correct: 1,
+                explanation: "AI-generated videos can sometimes produce unnatural walking patterns, strange trajectories, or inconsistent movement, especially in background people. These subtle motion errors can indicate synthetic generation.",
+                sources: [{name: "AI integrated video features", url: "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"}]
+            },
+            {
+                stage: "action",
+                label: "Question 4 ",
+                token: "Requested Action",
+                line: "Watch The video closely",
+                question: "Look closely at the texture and fine details of the two main girls talking. What technical clue exposes this as AI-generated?What should u do as final?",
+                answers: [
+                    "The lighting on their faces, the slight blur around clothing edges, and the overly smooth rendering give it an artificial uncanny valley look.Share about this .",
+                    "Real cameras always make clothes look pixelated and blurry.Share about this .",
+                    "AI video generators are physically incapable of rendering school uniforms.Share about this ."
+                ],
+                correct: 0,
+                explanation: "Overly smooth faces, unnatural lighting, blurred clothing edges, and an uncanny appearance can be signs of AI-generated video. These artifacts may appear when AI struggles to maintain realistic fine details across frames.",
+                sources: [{name: "GEMINI AI", url: "https://www.usps.com/"}, {name: "FTC: Phishing scams", url: "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"}]
+            }
+        ];
+    }
+   
+
+}
+
+function startInvestigation(type = "text") {
+    const textInput = document.getElementById("investigationInput");
+    const typedText = textInput ? textInput.value.trim() : "";
+    
+    if (type === "text" && !typedText) {
+        showToast("Paste or type the suspicious content first");
+        if (textInput) textInput.focus();
+        return;
+    }
+    
+    const analysisText = investigationEvidence.text || typedText;
+    investigationSteps = type === "case" && investigationCase ? makeCaseClaimSteps(investigationCase) : makeClaimSteps(analysisText, type);
+
+    // The USPS package-delay lesson is intentionally a complete four-question
+    // flow, so do not append the generic emotion/action questions to it.
+    const normalizedAnalysisText = analysisText.toLowerCase();
+    const isUspsPackageScam =
+        normalizedAnalysisText.includes("usps") &&
+        (normalizedAnalysisText.includes("usps-track-help-pkg.com") ||
+         normalizedAnalysisText.includes("package is delayed") ||
+         normalizedAnalysisText.includes("incomplete delivery address"));
+
+    const caseTitle = investigationCase ? investigationCase.title : "uploaded content";
+  
+    currentQuestion = 0;
+    investigationScore = 0;
+    investigationAnswered = false;
+    investigationFinalChoice = null;
+    
+    const label = type === "case" ? "🧩 Case ready for guided analysis" : type === "video" ? "🎥 Video ready for guided analysis" : type === "image" ? "🖼️ Photo ready for guided analysis" : "📝 Text ready for guided analysis";
+    showToast(label);
+    
+    openModal(`
+        <div class="analysis-label">AI pre-analysis complete</div>
+        <h2>🔎 Learn the clues before the verdict</h2>
+        <p>AI found specific claims to investigate. It will show each line, ask what you should check, explain the evidence after your answer, and then teach the emotional and behavioral pressure behind the offer.</p>
+        <div class="modal-section">
+            <strong>Evidence received</strong>
+            <p>${escapeInvestigationHTML(investigationEvidence.name)} · ${type === "case" ? "Scam case" : type === "text" ? "Text" : type === "image" ? "Photo" : "Video"}</p>
+            ${investigationEvidence.text ? `<p style="margin-top:6px;font-style:italic;">"${escapeInvestigationHTML(investigationEvidence.text)}"</p>` : ''}
+        </div>
+        <button onclick="closeModal();startQuestionSession();" style="width:100%;padding:15px;background:var(--green);color:white;border-radius:16px;font-weight:900;">Start guided lesson →</button>
+    `);
+}
+
+function starttInvestigation(type = "text") {
+    const textInput = document.getElementById("investigationInput");
+    const typedText = textInput ? textInput.value.trim() : "";
+    
+    if (type === "text" && !typedText) {
+        showToast("Paste or type the suspicious content first");
+        if (textInput) textInput.focus();
+        return;
+    }
+    
+    const analysisText = investigationEvidence.text || typedText;
+    investigationSteps = type === "case" && investigationCase ? makeCaseClaimSteps(investigationCase) : makeClaimSteps(analysisText, type);
+
+    // The USPS package-delay lesson is intentionally a complete four-question
+    // flow, so do not append the generic emotion/action questions to it.
+    const normalizedAnalysisText = analysisText.toLowerCase();
+    const isUspsPackageScam =
+        normalizedAnalysisText.includes("usps") &&
+        (normalizedAnalysisText.includes("usps-track-help-pkg.com") ||
+         normalizedAnalysisText.includes("package is delayed") ||
+         normalizedAnalysisText.includes("incomplete delivery address"));
+
+    const caseTitle = investigationCase ? investigationCase.title : "uploaded content";
+    
+   
+    currentQuestion = 0;
+    investigationScore = 0;
+    investigationAnswered = false;
+    investigationFinalChoice = null;
+    
+    const label = type === "case" ? "🧩 Case ready for guided analysis" : type === "video" ? "🎥 Video ready for guided analysis" : type === "image" ? "🖼️ Photo ready for guided analysis" : "📝 Text ready for guided analysis";
+    showToast(label);
+    
+    openModal(`
+        <div class="analysis-label">AI pre-analysis complete</div>
+        <h2>🔎 Learn the clues before the verdict</h2>
+        <p>AI found specific claims to investigate. It will show each line, ask what you should check, explain the evidence after your answer, and then teach the emotional and behavioral pressure behind the offer.</p>
+        <div class="modal-section">
+            <strong>Evidence received</strong>
+            <p>${escapeInvestigationHTML(investigationEvidence.name)} · ${type === "case" ? "Scam case" : type === "text" ? "Text" : type === "image" ? "Photo" : "Video"}</p>
+            ${investigationEvidence.text ? `<p style="margin-top:6px;font-style:italic;">"${escapeInvestigationHTML(investigationEvidence.text)}"</p>` : ''}
+        </div>
+        <button onclick="closeModal();starttQuestionSession();" style="width:100%;padding:15px;background:var(--green);color:white;border-radius:16px;font-weight:900;">Start guided lesson →</button>
+    `);
+}
+function startQuestionSession() {
+    openModal(`<div id="questionSession"></div>`);
+    renderInvestigationQuestion();
+}
+function starttQuestionSession() {
+    openModal(`<div id="questionSession"></div>`);
+    rendertInvestigationQuestion();
+}
+function renderInvestigationQuestion() {
+    const step = investigationSteps[currentQuestion];
+    const percentage = (currentQuestion / investigationSteps.length) * 100;
+    document.getElementById("questionSession").innerHTML = `
+        <div class="question-meta"><span>${step.label}</span><span>${currentQuestion + 1}/${investigationSteps.length}</span></div>
+        <div class="question-progress"><div style="width:${percentage}%"></div></div>
+        <p class="analysis-label" style="margin-top:18px;">AI identified this clue</p>
+        <div style="margin:8px 0 4px;"><span class="token-chip">${escapeInvestigationHTML(step.token)}</span></div>
+        <div class="modal-section" style="margin-top:10px;"><strong>Suspicious line or idea</strong><p style="margin-top:6px;line-height:1.45;">${escapeInvestigationHTML(step.line)}</p></div>
+        <h2>${escapeInvestigationHTML(step.question)}</h2>
+        <div id="answers">${step.answers.map((answer, index) => `<button class="answer" onclick="selectInvestigationAnswer(${index})"><span class="answer-letter">${String.fromCharCode(65 + index)}</span>${escapeInvestigationHTML(answer)}</button>`).join("")}</div>
+        <div id="investigationExplanation" class="explanation"></div>
+        <button id="nextInvestigation" class="next-button" style="display:none;" onclick="nextInvestigationQuestion()">${currentQuestion + 1 === investigationSteps.length ? "Continue to final verdict →" : "Next lesson →"}</button>
+    `;
+}
+function rendertInvestigationQuestion() {
+    const step = investigationSteps[currentQuestion];
+    const percentage = (currentQuestion / investigationSteps.length) * 100;
+    document.getElementById("questionSession").innerHTML = `
+        <div class="question-meta"><span>${step.label}</span><span>${currentQuestion + 1}/${investigationSteps.length}</span></div>
+        <div class="question-progress"><div style="width:${percentage}%"></div></div>
+        <p class="analysis-label" style="margin-top:18px;">AI identified this clue</p>
+        <div style="margin:8px 0 4px;"><span class="token-chip">${escapeInvestigationHTML(step.token)}</span></div>
+        <div class="modal-section" style="margin-top:10px;"><strong>Suspicious line or idea</strong><p style="margin-top:6px;line-height:1.45;">${escapeInvestigationHTML(step.line)}</p></div>
+        <h2>${escapeInvestigationHTML(step.question)}</h2>
+        <div id="answers">${step.answers.map((answer, index) => `<button class="answer" onclick="selectInvestigationAnswer(${index})"><span class="answer-letter">${String.fromCharCode(65 + index)}</span>${escapeInvestigationHTML(answer)}</button>`).join("")}</div>
+        <div id="investigationExplanation" class="explanation"></div>
+        <button id="nextInvestigation" class="next-button" style="display:none;" onclick="nexttInvestigationQuestion()">${currentQuestion + 1 === investigationSteps.length ? "Continue to final verdict →" : "Next lesson →"}</button>
+    `;
+}
+function selectInvestigationAnswer(index) {
+    if (investigationAnswered) return;
+    investigationAnswered = true;
+    const step = investigationSteps[currentQuestion];
+    const buttons = document.querySelectorAll("#answers .answer");
+    buttons.forEach(button => button.disabled = true);
+    const correct = index === step.correct;
+    buttons[index].classList.add(correct ? "correct" : "wrong");
+    if (!correct) buttons[step.correct].classList.add("correct");
+    if (correct) { investigationScore++; addPoints(20); }
+    const explanation = document.getElementById("investigationExplanation");
+    explanation.style.display = "block";
+    explanation.style.background = correct ? "#e8f8ef" : "#fff0f1";
+    explanation.style.border = correct ? "1px solid #8bd5ad" : "1px solid #f0a2aa";
+    explanation.style.color = correct ? "#146c43" : "#8f1d2c";
+    explanation.innerHTML = `
+        <strong style="font-size:14px;">
+            ${correct ? "✓ Correct answer!" : "✕ Incorrect answer"}
+        </strong>
+        <br><br>
+        ${escapeInvestigationHTML(step.explanation)}
+        <br><br>
+        <span class="analysis-label" style="color:${correct ? "#17834f" : "#a51d2d"};">Evidence to explore</span>
+        <br>
+        ${sourceLinks(step.sources)}
+    `;
+    document.getElementById("nextInvestigation").style.display = "block";
+}
+
+function nextInvestigationQuestion() {
+    currentQuestion++;
+    investigationAnswered = false;
+    if (currentQuestion >= investigationSteps.length) showFinalInvestigation();
+    else renderInvestigationQuestion();
+}
+
+function nexttInvestigationQuestion() {
+    currentQuestion++;
+    investigationAnswered = false;
+    if (currentQuestion >= investigationSteps.length) showttFinalInvestigation();
+    else rendertInvestigationQuestion();
+}
+function showFinalInvestigation() {
+    document.getElementById("questionSession").innerHTML = `
+        <div style="text-align:center;padding:10px 0 20px;"><div style="font-size:60px;">🧠</div><h2>Now make your final judgment</h2><p style="color:var(--muted);font-size:13px;line-height:1.5;">You examined the suspicious claims, the evidence to check, the emotion being created, and the action the offer wants. Do you think this content is a scam or misinformation?</p></div>
+        <button class="next-button" onclick="finalDecision('YES')" style="background:var(--red);box-shadow:0 5px 0 #9e504a;">❌ it is a scam / misinformation</button>
+        <button class="next-button" onclick="finalDecision('NO')" style="background:var(--green);box-shadow:0 5px 0 var(--green-dark);margin-top:15px;">✅it is trustworthy</button>
+   `;
+}
+function showttFinalInvestigation() {
+    document.getElementById("questionSession").innerHTML = `
+        <div style="text-align:center;padding:10px 0 15px;"><div style="font-size:60px;">🧠</div><h2>The evidence shows this isn't safe. Please stay careful—never share personal details or send money to unverified sources.</h2></div>
+        <button class="next-button" onclick="finalDecision('YES')" style="background:var(--red);box-shadow:0 5px 0 #9e504a;">✅ OK, it is a scam / misinformation</button>
+    `;
+}
+
+function finalDecision(choice) {
+    investigationFinalChoice = choice;
+
+    // "rumor" is the one case where the content is trustworthy.
+    // Therefore:
+    //   NO  -> correct: the content is trustworthy.
+    //   YES -> incorrect: review needed because the content is trustworthy.
+    const investigationText = String(
+        investigationEvidence && investigationEvidence.text
+            ? investigationEvidence.text
+            : (document.getElementById("investigationInput")?.value || "")
+    ).toLowerCase();
+
+    const isRumor = investigationText.includes("rumor");
+    const correct = isRumor ? choice === "NO" : choice === "YES";
+
+    if (correct) addPoints(50);
+
+    const resultTitle = isRumor
+        ? (correct
+            ? "✅ Correct: it is trustworthy"
+            : "⚠️ Review needed: it is trustworthy")
+        : (correct
+            ? "🚨 Correct: likely scam / misinformation"
+            : "⚠️ Review needed: likely scam / misinformation");
+
+    const resultMessage = isRumor
+        ? (correct
+            ? "Correct! The rumor scenario is classified as trustworthy. You made the right final judgment by choosing “No, it is trustworthy.”"
+            : "Review needed. The evidence for this rumor indicates that it is trustworthy, so the correct final judgment is “No, it is trustworthy.”")
+        : (correct
+            ? "You connected the specific claims, evidence checks, emotional pressure, and requested action."
+            : "The lesson evidence pointed to a suspicious offer. Revisit the claims and sources before trusting or sharing it.");
+
+    document.getElementById("questionSession").innerHTML = `
+        <div style="text-align:center;">
+            <div style="font-size:65px;">${correct ? "🎉" : "🧠"}</div>
+            <h2>Investigation Complete</h2>
+            <div style="margin:15px 0;padding:16px;border-radius:18px;background:${correct ? "var(--green-light)" : "var(--red-light)"};">
+                <strong style="font-size:22px;">${resultTitle}</strong>
+                <p style="margin-top:8px;color:var(--muted);font-size:12px;">${resultMessage}</p>
+            </div>
+            <div class="modal-section" style="text-align:left;">
+                <strong>Your Performance</strong>
+                <p>🔎 Lessons answered correctly: <b>${investigationScore}/${investigationSteps.length}</b></p>
+                <p>⭐ Investigation XP earned: <b>${investigationScore * 20 + (correct ? 50 : 0)}</b></p>
+            </div>
+            <button onclick="showReport()" class="next-button">📄 View evidence report</button>
+            <button onclick="shareResult()" class="next-button" style="background:var(--brown);box-shadow:0 5px 0 var(--brown-dark);">🏆 Share Result</button>
+        </div>`;
+}
+
+function showReport() {
+
+    openModal(`
+
+        <h2>📄 Investigation Report</h2>
+
+        <p>
+            Generated from your investigation session.
+        </p>
+
+        <div class="modal-section">
+
+            <strong>Verdict</strong>
+
+            <p id="reportVerdict">
+                ${String((investigationEvidence && investigationEvidence.text) || "").toLowerCase().includes("rumor")
+                    ? "✅ Trustworthy"
+                    : "🚨 Highly Suspicious / Hoax"}
+            </p>
+
+        </div>
+
+        <div class="modal-section">
+
+            <strong>Suspicious Signals</strong>
+
+            <p>
+                ⏰ Artificial urgency
+            </p>
+
+            <p>
+                🔗 Suspicious link
+            </p>
+
+            <p>
+                👑 Authority impersonation
+            </p>
+
+            <p>
+                😨 Fear-based manipulation
+            </p>
+
+        </div>
+
+        <div class="modal-section">
+
+            <strong>Recommended Action</strong>
+
+            <p>
+                Do not click suspicious links.
+                Verify the organization independently
+                and never provide sensitive information
+                because a message pressures you to do so.
+            </p>
+
+        </div>
+
+        <button class="next-button" onclick="shareResult()">
+            🏆 Share Certificate
+        </button>
+
+    `);
+
+}
+
+
+function shareResult() {
+
+    closeModal();
+
+    setTimeout(() => {
+
+        openModal(`
+
+            <div style="text-align:center;">
+
+                <div style="font-size:55px;">
+                    🏆
+                </div>
+
+                <h2>
+                    Detective Certificate
+                </h2>
+
+                <p>
+                    You successfully completed
+                    a Scammive investigation.
+                </p>
+
+                <div style="
+                    background:var(--gold-light);
+                    border-radius:18px;
+                    padding:16px;
+                    margin:15px 0;
+                ">
+                    <strong style="font-size:18px;">
+                        VeriSense Detective
+                    </strong>
+                    <p style="margin-top:4px;font-size:11px;">
+                        Verified Fact Hunter
+                    </p>
+                </div>
+
+                <button class="next-button" onclick="closeModal()">
+                    Done
+                </button>
+
+            </div>
+
+        `);
+
+    }, 300);
+
+}
+
+</script>
+
+
+<script>
+window.addEventListener("beforeunload", function () {
+    if (window.scammiveMediaUrl) {
+        URL.revokeObjectURL(window.scammiveMediaUrl);
+    }
+});
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const input = document.getElementById("investigationInput");
+    if (!input) return;
+
+    input.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" && !event.shiftKey) {
+            event.preventDefault();
+            submitInvestigation();
+        }
+    });
+
+    input.addEventListener("input", function () {
+        this.style.height = "auto";
+        this.style.height = Math.min(this.scrollHeight, 140) + "px";
+
+        // Preserve typed text even when an attachment is selected.
+        if (investigationEvidence &&
+            (investigationEvidence.type === "image" || investigationEvidence.type === "video")) {
+            investigationEvidence.text = this.value.trim();
+        }
+    });
+});
+
+/* =========================================
+   CHALLENGES
+========================================= */
+
+function openChallenge(level) {
+
+    if (level !== 4) {
+
+        showToast("🎉 Challenge completed!");
+
+        return;
+
+    }
+
+    openModal(`
+
+        <div style="text-align:center;">
+
+            <div style="font-size:55px;">
+                🕵️
+            </div>
+
+            <h2>
+                Fact Hunter
+            </h2>
+
+            <p>
+                Detect deceptive claims using
+                multiple clues.
+            </p>
+
+            <div class="modal-section">
+
+                <strong>
+                    Reward
+                </strong>
+
+                <p>
+                    ⭐ +150 Points
+                </p>
+
+                <p>
+                    🏅 New badge progress
+                </p>
+
+            </div>
+
+            <button
+                class="next-button"
+                onclick="closeModal();startChallenge();"
+            >
+                Start Challenge →
+            </button>
+
+        </div>
+
+    `);
+
+}
+
+
+function lockedLevel() {
+
+    showToast("🔒 Complete the current level to unlock this!");
+
+}
+
+
+const challengeQuestions = [
+
+    {
+        question:
+            "\"You have won $10,000! Pay a small fee to claim your prize.\"",
+
+        correct: "TRICK",
+
+        explanation:
+            "Unexpected prizes combined with payment requests are common scam signals."
+    },
+
+    {
+        question:
+            "\"Doctors are hiding this miracle cure from everyone.\"",
+
+        correct: "TRICK",
+
+        explanation:
+            "Extraordinary health claims require strong evidence. Emotional language alone is not evidence."
+    },
+
+    {
+        question:
+            "\"The official organization website published this announcement.\"",
+
+        correct: "TRICK",
+
+        explanation:
+            "A claim supported by a verifiable official source is stronger, although users should still check the source and context."
+    },
+
+    {
+        question:
+            "\"Share this message within 5 minutes or your account will be deleted.\"",
+
+        correct: "TRICK",
+
+        explanation:
+            "Extreme urgency and threats are common manipulation techniques."
+    },
+
+    {
+        question:
+            "\"Check the organization's official website independently before responding.\"",
+
+        correct: "TRUTH",
+
+        explanation:
+            "Independent verification is an important digital-literacy habit."
+    },
+
+    {
+        question:
+            "\"This investment guarantees 500% profit with zero risk.\"",
+
+        correct: "TRICK",
+
+        explanation:
+            "Guaranteed extraordinary returns with no risk are major warning signs."
+    },
+
+    {
+        question:
+            "\"The post provides several independent sources that can be verified.\"",
+
+        correct: "TRUTH",
+
+        explanation:
+            "Independent, verifiable evidence can strengthen a claim."
+    },
+
+    {
+        question:
+            "\"Send your password and verification code so we can secure your account.\"",
+
+        correct: "TRICK",
+
+        explanation:
+            "Legitimate organizations should not ask users to disclose passwords or authentication codes."
+    }
+
+];
+
+
+let challengeQuestionIndex = 0;
+
+let challengeCorrect = 0;
+
+
+function startChallenge() {
+
+    challengeQuestionIndex = 0;
+
+    challengeCorrect = 0;
+
+    openModal(`
+        <div id="challengeSession"></div>
+    `);
+
+    renderChallengeQuestion();
+
+}
+
+
+function renderChallengeQuestion() {
+
+    const q =
+        challengeQuestions[challengeQuestionIndex];
+
+    document.getElementById("challengeSession")
+        .innerHTML = `
+
+        <div class="question-meta">
+
+            <span>
+                Fact Hunter
+            </span>
+
+            <span>
+                ${challengeQuestionIndex + 1}/
+                ${challengeQuestions.length}
+            </span>
+
+        </div>
+
+        <div class="question-progress">
+
+            <div style="
+                width:${
+                    challengeQuestionIndex /
+                    challengeQuestions.length *
+                    100
+                }%;
+            "></div>
+
+        </div>
+
+
+        <h2 style="margin-top:22px;">
+            Is this Truth or Trick?
+        </h2>
+
+
+        <div class="modal-section">
+
+            <p style="
+                color:var(--text);
+                font-size:14px;
+                font-weight:700;
+            ">
+                ${q.question}
+            </p>
+
+        </div>
+
+
+        <button
+            class="next-button"
+            onclick="answerChallenge('FACT')"
+            style="
+                background:var(--green);
+                box-shadow:0 5px 0 var(--green-dark);
+            "
+        >
+            ✅ TRUTH
+        </button>
+
+
+        <button
+            class="next-button"
+            onclick="answerChallenge('HOAX')"
+            style="
+                background:var(--red);
+                box-shadow:0 5px 0 #9e504a;
+                margin-top:14px;
+            "
+        >
+            🚨 TRICK
+        </button>
+
+
+        <button
+            onclick="skipChallenge()"
+            style="
+                width:100%;
+                background:transparent;
+                color:var(--muted);
+                padding:13px;
+                font-size:11px;
+                font-weight:800;
+            "
+        >
+            Swipe / Skip →
+        </button>
+
+    `;
+
+}
+
+
+function answerChallenge(answer) {
+
+    const q =
+        challengeQuestions[challengeQuestionIndex];
+
+    // The buttons use FACT/HOAX internally, while the question data
+    // stores the correct answer as TRUTH/TRICK. Normalize them here.
+    const normalizedAnswer =
+        answer === "FACT" ? "TRUTH" :
+        answer === "HOAX" ? "TRICK" :
+        answer;
+
+    if (normalizedAnswer === q.correct) {
+
+        challengeCorrect++;
+
+        addPoints(20);
+
+        showToast("🎉 Correct! +20 XP");
+
+    } else {
+
+        showToast("🧠 Keep learning!");
+
+    }
+
+    challengeQuestionIndex++;
+
+    if (
+        challengeQuestionIndex >=
+        challengeQuestions.length
+    ) {
+
+        finishChallenge();
+
+    } else {
+
+        renderChallengeQuestion();
+
+    }
+
+}
+
+
+function skipChallenge() {
+
+    challengeQuestionIndex++;
+
+    if (
+        challengeQuestionIndex >=
+        challengeQuestions.length
+    ) {
+
+        finishChallenge();
+
+    } else {
+
+        renderChallengeQuestion();
+
+    }
+
+}
+
+
+function finishChallenge() {
+
+    const required = 6;
+
+    const succeeded =
+        challengeCorrect >= required;
+
+    if (succeeded) {
+        addPoints(150);
+    }
+
+    document.getElementById("challengeSession")
+        .innerHTML = `
+
+        <div style="text-align:center;">
+
+            <div style="font-size:60px;">
+                ${succeeded ? "🏆" : "🧠"}
+            </div>
+
+            <h2>
+                ${succeeded
+                    ? "Challenge Complete!"
+                    : "Almost There!"}
+            </h2>
+
+            <p>
+                You answered
+                <strong>
+                    ${challengeCorrect}
+                </strong>
+                correctly.
+            </p>
+
+            <div class="modal-section">
+
+                <strong>
+                    Challenge Requirement
+                </strong>
+
+                <p>
+                    ${required} correct answers
+                    required to succeed.
+                </p>
+
+            </div>
+
+            ${
+                succeeded
+                ? `
+                    <div class="modal-section"
+                         style="background:var(--gold-light);">
+
+                        <strong>
+                            🎁 Challenge Reward
+                        </strong>
+
+                        <p>
+                            ⭐ +150 Bonus XP
+                        </p>
+
+                        <p>
+                            🏅 Fact Hunter progress increased
+                        </p>
+
+                    </div>
+                `
+                : ""
+            }
+
+            <button
+                class="next-button"
+                onclick="closeModal()"
+            >
+                Continue
+            </button>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================
+   CATEGORY BUTTONS
+========================================= */
+
+document.querySelectorAll(".category")
+    .forEach(button => {
+
+        button.addEventListener("click", function() {
+
+            document.querySelectorAll(".category")
+                .forEach(btn =>
+                    btn.classList.remove("active")
+                );
+
+            this.classList.add("active");
+
+            showToast(
+                `Showing ${this.textContent.trim()} cases`
+            );
+
+        });
+
+    });
+
+
+/* =========================================
+   RANK TABS
+========================================= */
+
+document.querySelectorAll(".rank-tab")
+    .forEach(button => {
+
+        button.addEventListener("click", function() {
+
+            document.querySelectorAll(".rank-tab")
+                .forEach(btn =>
+                    btn.classList.remove("active")
+                );
+
+            this.classList.add("active");
+
+        });
+
+    });
+
+
+/* =========================================
+   INITIAL
+========================================= */
+
+openPage("home");
+
+</script>
+
+</div>
+
+<script>
+
+/* =========================================
+   AUTHENTICATION + SETTINGS LOGIC
+========================================= */
+function openAuth(mode) {
+    document.getElementById('authScreen').classList.add('show');
+    switchAuth(mode || 'signin');
+}
+function closeAuth() { document.getElementById('authScreen').classList.remove('show'); }
+function switchAuth(mode) {
+    document.getElementById('signinTab').classList.toggle('active', mode === 'signin');
+    document.getElementById('signupTab').classList.toggle('active', mode === 'signup');
+    document.getElementById('signinForm').classList.toggle('active', mode === 'signin');
+    document.getElementById('signupForm').classList.toggle('active', mode === 'signup');
+}
+function submitAuth(event, mode) {
+    event.preventDefault();
+    const name = mode === 'signup' ? document.getElementById('signupName').value.trim() : (localStorage.getItem('scammiveName') || 'Yin Myat Noe Oo');
+    if (mode === 'signup') localStorage.setItem('scammiveName', name);
+    localStorage.setItem('scammiveSignedIn', 'true');
+    closeAuth();
+    applyProfileSettings();
+    showToast(mode === 'signup' ? 'Account created successfully!' : 'Welcome back, Detective!');
+}
+function openSettings() {
+    applyProfileSettings();
+    openPage('settings');
+}
+function saveSettings() {
+    localStorage.setItem('scammiveName', document.getElementById('settingsName').value.trim() || 'Yin Myat Noe Oo');
+    localStorage.setItem('scammiveBio', document.getElementById('settingsBio').value.trim() || 'Fact Hunter');
+    localStorage.setItem('scammiveEmail', document.getElementById('settingsEmail').value.trim() || 'detective@example.com');
+    localStorage.setItem('scammiveRole', document.getElementById('settingsRole').value);
+    applyProfileSettings();
+    showToast('Profile updated!');
+    openPage('profile');
+}
+function applyProfileSettings() {
+    const name = localStorage.getItem('scammiveName') || 'Yin Myat Noe Oo';
+    const bio = localStorage.getItem('scammiveBio') || 'Fact Hunter';
+    const email = localStorage.getItem('scammiveEmail') || 'detective@example.com';
+    const role = localStorage.getItem('scammiveRole') || 'Fact Hunter';
+    const profileName = document.querySelector('#profile .profile-header h1');
+    const profileBio = document.querySelector('#profile .profile-header p');
+    if (profileName) profileName.textContent = name;
+    if (profileBio) profileBio.textContent = role;
+    document.getElementById('settingsPreviewName').textContent = name;
+    document.getElementById('settingsPreviewBio').textContent = bio;
+    document.getElementById('settingsName').value = name;
+    document.getElementById('settingsBio').value = bio;
+    document.getElementById('settingsEmail').value = email;
+    document.getElementById('settingsRole').value = role;
+}
+function signOut() {
+    localStorage.removeItem('scammiveSignedIn');
+    showToast('Signed out.');
+    openAuth('signin');
+}
+window.addEventListener('DOMContentLoaded', applyProfileSettings);
+</script>
+</body>
+</html>
