@@ -1,0 +1,2 @@
+# VERISENSE
+A competition project for UNESCO YOUTH HACKATHON 2026
